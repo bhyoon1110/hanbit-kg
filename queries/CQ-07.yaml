@@ -1,0 +1,7 @@
+cq_id: CQ-07
+query: CQ-07.cypher
+params: { channelId: CH-HIST-L2_R6_DS_VIB, at: "2026-03-09T06:48:00+09:00" }
+expect:
+  row_count: 1
+  must_include_rows:
+    - { sensor_id: SN-ACC-11872, target_id: FL-01HQZ3-DS, observed_property: vibration_velocity }

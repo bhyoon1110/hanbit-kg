@@ -1,0 +1,15 @@
+# 같은 질의를 그날 저녁 기준으로 — 분할(16:30)과 소급 배정(14:05 기록)과 다음 공정 투입이 보인다 (7.5)
+cq_id: CQ-11
+query: [CQ-11.head.cypher, fragments/coil_state_at.cypher]
+params:
+  anomalyId: AI-20260309-07
+  asKnownAt: "2026-03-09T20:00:00+09:00"
+expect:
+  row_count: 53                     # 분할 코일 2개가 더해진다
+  count_where:
+    - { boundary: true, count: 4 }
+    - { state_at: in_downstream_process, count: 6 }
+  must_include: [HR-26-0309-0341-1, HR-26-0309-0341-2]
+  must_include_rows:
+    - { coil_id: HR-26-0309-0370, state_at: allocated }   # 09:00에는 in_yard였다
+  source: "7.5 3단계·4단계 — 그날 저녁 기준이면 달라진다"

@@ -1,0 +1,17 @@
+# queries/CQ-11.yaml (책 7.10)
+cq_id: CQ-11
+query: [CQ-11.head.cypher, fragments/coil_state_at.cypher]   # 7.5절 네 단계 + fragments/coil_state_at
+params:
+  anomalyId: AI-20260309-07
+  asKnownAt: "2026-03-09T09:00:00+09:00"
+expect:
+  row_count: 51
+  count_where:
+    - { boundary: true, count: 4 }
+    - { state_at: held, count: 12 }
+    - { state_at: allocated, count: 9 }
+    - { state_at: in_yard, count: 27 }
+    - { state_at: in_downstream_process, count: 3 }
+  must_include: [HR-26-0309-0331]
+  must_contain_columns: [coil_id, boundary, state_at, order_id]
+  source: "표 7-3 — 3월 9일 09:00 기준 영향 코일과 상태"

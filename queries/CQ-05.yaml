@@ -1,0 +1,8 @@
+cq_id: CQ-05
+query: CQ-05.cypher
+params: { locationId: FL-01HQZ3, at: "2026-03-09T09:00:00+09:00", asKnownAt: "2026-03-09T09:00:00+09:00" }
+expect:
+  must_include_rows:
+    - { clause_id: OP-HSM-007-r3-2.4, bound_roles: [reliability_engineer] }   # 정상 복귀 확인 주체
+    - { clause_id: STD-VIB-v2-3.1 }                                           # 3월에는 2판이 효력
+  must_exclude: [STD-VIB-v3-3.1]

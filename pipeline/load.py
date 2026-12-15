@@ -388,7 +388,8 @@ class Loader:
                     cid = f"{vid}-{c['number'].replace(' ', '')}"
                     clause_ids[f"{vid}/{c['number']}"] = cid
                     self.r.merge_node(cid, "Clause", number=c["number"], title=c["title"], text=c["text"],
-                                      clause_kind=c["clause_kind"], doc_id=d["id"], version_id=vid, recorded_at=rec)
+                                      clause_kind=c["clause_kind"], topic=c.get("topic"), doc_id=d["id"],
+                                      version_id=vid, recorded_at=rec)
                     self.r.merge_edge("HAS_CLAUSE", vid, cid, seq=seq, recorded_at=rec)
                     ch = f"CK-{cid}"
                     self.r.merge_node(ch, "Chunk", text=f"{d['title']} {c['number']} {c['title']}: {c['text']}",
@@ -454,7 +455,14 @@ class Loader:
 
     # ---- 8. 정비보고서 (자유 텍스트) ----
     def load_reports(self):
-        fl_cands = [rm.Candidate(n.id, n.get("label") or "") for n in self.r.nodes.values()
+        # 후보마다 최근 사건 시각 (유사도의 시간 성분): 그 자리를 주체로 한 이상·작업
+        times = defaultdict(list)
+        for e in self.r.edges:
+            if e.type == "SUBJECT" and e.src in self.r.nodes:
+                n = self.r.nodes[e.src]
+                if n.label in ("AnomalyInterval", "WorkExecution"):
+                    times[e.dst].append(n.get("onset_estimated") or n.get("started_at"))
+        fl_cands = [rm.Candidate(n.id, n.get("label") or "", times.get(n.id, [])) for n in self.r.nodes.values()
                     if n.label == "FunctionalLocation"]
         for p in sorted((SRC / "dms/reports").glob("*.txt")):
             text = p.read_text(encoding="utf-8")
@@ -482,7 +490,9 @@ class Loader:
                 assertion = a.assertion
             except (KeyError, AmbiguousAlias):
                 subj = next((e.dst for e in self.r.edges if e.type == "SUBJECT" and e.src == wid), None)
-                best = rm.best(mention, rm.MentionContext(subj, rec), fl_cands)
+                best = rm.best(mention, rm.MentionContext(subj, rec),
+                               [rm.Candidate(c.id, c.label, [t for t in c.recent_event_times if t and t <= rec])
+                                for c in fl_cands])
                 if best and best[1].total >= rm.ACCEPT:
                     target, method, conf = best[0].id, "similarity", round(best[1].total, 3)
                     self.report.resolution["similarity"] += 1

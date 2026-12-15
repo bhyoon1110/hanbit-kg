@@ -1,0 +1,9 @@
+cq_id: CQ-01
+query: CQ-01.cypher
+params: { standId: FL-01HQZ3, at: "2026-03-09T06:41:00+09:00", asKnownAt: "2026-03-09T09:00:00+09:00" }
+expect:
+  must_include_rows:
+    - { location_id: FL-01HQZ3-DS, part_id: PT-SKF-4417, installed_by: WE-20260224-0117, hours_in_service: 305 }
+    - { location_id: FL-01HQZ3, part_id: PT-HMR-WR6131, installed_by: WE-20260309-0102 }
+  row_count: 3
+  source: "7.6 구조 경로 — 설치 13일째 베어링 (2026-02-24 13:20)"

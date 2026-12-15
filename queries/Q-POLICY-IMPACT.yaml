@@ -1,0 +1,12 @@
+cq_id: Q-POLICY-IMPACT
+query: policy_impact.cypher
+params: { docId: POL-RA, newVersion: POL-RA-v3, at: "2026-07-01T00:00:00+09:00" }
+expect:
+  row_count: 4                       # 바뀐 조항 넷 (6.1은 unchanged)
+  totals:                            # 표 13-6 아래 문장: 시스템 셋, 절차서 조항 다섯, 계약 둘, 역할 넷
+    systems: 3
+    affected_procedure_clauses: 5
+    affected_contracts: 2
+    bound_roles: 4
+  must_include_rows:
+    - { changed_clause: "부칙 2", change: added }

@@ -1,0 +1,21 @@
+# quality/dashboard.yaml — 품질 대시보드 정의 (책 7.8, 14.5)
+panels:
+  - id: completeness
+    label: 통과 사건 없는 코일 (최근 30일)
+    query: quality/queries.cypher#completeness_coils_without_traversal
+    target: 0
+  - id: alias_consistency
+    label: 서로 다른 대상을 가리키는 같은 표기
+    query: quality/queries.cypher#alias_consistency
+    target: 0
+  - id: c01
+    label: 겹치는 설치 구간 (C-01)
+    query: quality/queries.cypher#c01_overlapping_installs
+    target: 0
+  - id: non_leaf_parts
+    label: 하위 자리가 있는 자리에 직접 걸린 베어링 (14.9)
+    query: quality/queries.cypher#parts_at_non_leaf
+    target: 0
+  - id: review_queue
+    label: 엔터티 해석 검토 큐 길이
+    source: pipeline.report

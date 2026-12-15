@@ -1,0 +1,8 @@
+cq_id: CQ-08
+query: CQ-08.cypher
+params: { locationId: FL-01HQZ3, topic: speed_reduce, at: "2026-03-09T07:00:00+09:00",
+          asKnownAt: "2026-03-09T07:00:00+09:00" }
+expect:
+  row_count: 1
+  must_include_rows:
+    - { person_id: P-0101, role: shift_supervisor }      # 박준호. 2025년 말에 역할이 끝난 사람은 빠진다

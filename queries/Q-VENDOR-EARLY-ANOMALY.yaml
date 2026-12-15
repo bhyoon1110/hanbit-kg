@@ -1,0 +1,6 @@
+cq_id: Q-VENDOR-EARLY-ANOMALY
+query: Q-VENDOR-EARLY-ANOMALY.cypher
+params: { mfr: SKF, asKnownAt: "2026-03-09T09:00:00+09:00" }
+expect:
+  row_count: 3                       # 12장 베어링 초기 불량 후보의 지지 근거 — 자리 3곳
+  must_include: [FL-01HQZ3-DS, FL-01HQX9-OS, FL-02RM01-DS]

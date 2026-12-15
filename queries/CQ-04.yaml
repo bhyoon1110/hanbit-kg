@@ -1,0 +1,11 @@
+cq_id: CQ-04
+query: CQ-04.cypher
+params: { scopeId: FL-01HQZ3, before: "2026-03-09T06:41:00+09:00", windowHours: 72,
+          asKnownAt: "2026-03-09T09:00:00+09:00" }
+expect:
+  row_count: 4
+  must_include_rows:
+    - { id: WE-20260309-0102, work_type: roll_change, chock_torque: null }   # 04:55 교체, 토크 칸 공란
+    - { id: CC-20260309-0007, work_type: line_restart }                      # 05:20 재기동
+    - { id: WE-20260308-0141, work_type: lube_filter_service }               # SUPPLIED_BY 경유
+  must_exclude: [WE-20260305-0101]                                           # 72시간 밖

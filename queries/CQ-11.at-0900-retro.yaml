@@ -1,0 +1,15 @@
+# 이중 시간의 함정 (7.5 4단계): 소급 배정은 09:00 기준에 섞이면 안 된다
+cq_id: CQ-11
+query: [CQ-11.head.cypher, fragments/coil_state_at.cypher]
+params:
+  anomalyId: AI-20260309-07
+  asKnownAt: "2026-03-09T09:00:00+09:00"
+expect:
+  must_include_rows:
+    - { coil_id: HR-26-0309-0370, state_at: in_yard, order_id: null }
+    - { coil_id: HR-26-0309-0324, boundary: true }
+    - { coil_id: HR-26-0309-0325, boundary: true }
+    - { coil_id: HR-26-0309-0373, boundary: true }
+    - { coil_id: HR-26-0309-0374, boundary: true }
+    - { coil_id: HR-26-0309-0326, state_at: in_downstream_process, boundary: false }
+  must_exclude: [HR-26-0309-0323, HR-26-0309-0375]

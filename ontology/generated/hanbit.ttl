@@ -79,6 +79,7 @@ hb:ConfigChange a owl:Class ; rdfs:subClassOf hb:Event ; rdfs:label "설정·운
 hb:QualityVerdict a owl:Class ; rdfs:subClassOf hb:Event ; rdfs:label "품질 판정"@ko .
 hb:QualityHold a owl:Class ; rdfs:subClassOf hb:Event ; rdfs:label "품질 보류"@ko .
 hb:Observation a owl:Class ; rdfs:subClassOf hb:Event ; rdfs:label "관측"@ko .
+hb:Calibration a owl:Class ; rdfs:subClassOf hb:Event ; rdfs:label "교정"@ko .
 hb:PartReplacement a owl:Class ; rdfs:subClassOf hb:Event ; rdfs:label "부품 교체"@ko .
 hb:Event a owl:Class .
 

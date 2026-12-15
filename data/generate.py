@@ -639,9 +639,10 @@ def build_docs():
                 "effective_to": eff_to, "grace_until": grace, "recorded_at": recorded or approved,
                 "clauses": clauses or [], "chunks": chunks or []}
 
-    def cl(number, title, text, applies=(), binds=(), kind="rule", cites=(), modality="must"):
+    def cl(number, title, text, applies=(), binds=(), kind="rule", cites=(), modality="must", topic=None):
         return {"number": number, "title": title, "text": text, "applies_to": list(applies),
-                "binds": list(binds), "clause_kind": kind, "cites": list(cites), "modality": modality}
+                "binds": list(binds), "clause_kind": kind, "cites": list(cites), "modality": modality,
+                "topic": topic}
 
     # 설비 진동 관리 기준 (2판 → 3판, 7월 8일 시행. 사상 스탠드 베어링 경고값 4.5 → 4.0)
     doc("STD-VIB", "standard", "설비 진동 관리 기준", 2, "reliability_engineer", [
@@ -672,15 +673,15 @@ def build_docs():
     doc("OP-HSM-007", "procedure", "압연기 진동 이상 대응 절차서", 3, "shift_supervisor", [
         v("OP-HSM-007-r3", "effective", T("2025-01-05 09:00"), T("2025-01-15 00:00"), clauses=[
             cl("2.1", "감속 운전 결정", "진동 경고값 초과 시 감속 운전 여부는 교대 운전반장이 결정한다.", ["EQ-HSM-000"],
-               binds=["shift_supervisor"], kind="authority"),
+               binds=["shift_supervisor"], kind="authority", topic="speed_reduce"),
             cl("2.4", "정상 복귀 확인", "정상 속도 복귀 전 설비 신뢰성 엔지니어가 베어링 상태를 확인한다.", ["EQ-HSM-000"],
-               binds=["reliability_engineer"], kind="authority"),
+               binds=["reliability_engineer"], kind="authority", topic="return_to_normal"),
             cl("3.2", "영향 제품 보류", "이상 구간 통과 제품은 품질기술 엔지니어가 보류 여부를 판정한다.", ["EQ-HSM-000"],
-               binds=["quality_engineer"], kind="authority")])])
+               binds=["quality_engineer"], kind="authority", topic="product_hold")])])
     # 품질 보류 절차
     doc("QP-021", "procedure", "열연 코일 품질 보류 절차", 3, "quality_engineer", [
         v("QP-021-r2", "effective", T("2024-06-01 09:00"), T("2024-06-10 00:00"), clauses=[
-            cl("1.2", "보류 등록", "보류는 MES에 사유와 함께 등록하며 해제는 판정자가 한다.", ["SYS-MES"],
+            cl("1.2", "보류 등록", "보류는 MES에 사유와 함께 등록하며 해제는 판정자가 한다.", ["EQ-HSM-000"],
                binds=["quality_engineer"])])])
 
     # 원격접속 보안정책 2판·3판 (13장) — 바뀐 조항 넷, 6월 26일 승인, 7월 1일 효력, 30일 유예

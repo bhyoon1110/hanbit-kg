@@ -3,6 +3,9 @@
 // 재생성: python -m projections.to_neo4j
 
 // 식별자 유일 (표 5-5 첫 줄)
+// :Entity는 적재기가 모든 노드에 붙이는 보조 레이블이다. 레이블을 가로질러 id가 유일하다.
+CREATE CONSTRAINT entity_id IF NOT EXISTS
+  FOR (n:Entity) REQUIRE n.id IS UNIQUE;
 CREATE CONSTRAINT fl_id IF NOT EXISTS
   FOR (n:FunctionalLocation) REQUIRE n.id IS UNIQUE;
 CREATE CONSTRAINT part_id IF NOT EXISTS
@@ -43,8 +46,8 @@ CREATE CONSTRAINT organization_id IF NOT EXISTS
   FOR (n:Organization) REQUIRE n.id IS UNIQUE;
 CREATE CONSTRAINT decision_id IF NOT EXISTS
   FOR (n:Decision) REQUIRE n.id IS UNIQUE;
-CREATE CONSTRAINT alias_key IF NOT EXISTS
-  FOR (n:Alias) REQUIRE (n.notation, n.source_system, n.valid_from, n.target_id) IS UNIQUE;
+CREATE INDEX alias_key IF NOT EXISTS
+  FOR (n:Alias) ON (n.notation, n.source_system);
 CREATE CONSTRAINT batch_id IF NOT EXISTS
   FOR (n:Batch) REQUIRE n.id IS UNIQUE;
 CREATE CONSTRAINT coil_id IF NOT EXISTS
@@ -67,6 +70,8 @@ CREATE CONSTRAINT quality_hold_id IF NOT EXISTS
   FOR (n:QualityHold) REQUIRE n.id IS UNIQUE;
 CREATE CONSTRAINT observation_id IF NOT EXISTS
   FOR (n:Observation) REQUIRE n.id IS UNIQUE;
+CREATE CONSTRAINT calibration_id IF NOT EXISTS
+  FOR (n:Calibration) REQUIRE n.id IS UNIQUE;
 CREATE CONSTRAINT part_replacement_id IF NOT EXISTS
   FOR (n:PartReplacement) REQUIRE n.id IS UNIQUE;
 
@@ -85,6 +90,8 @@ CREATE INDEX quality_hold_started IF NOT EXISTS
   FOR (n:QualityHold) ON (n.started_at);
 CREATE INDEX observation_observed IF NOT EXISTS
   FOR (n:Observation) ON (n.observed_at);
+CREATE INDEX calibration_started IF NOT EXISTS
+  FOR (n:Calibration) ON (n.started_at);
 CREATE INDEX part_replacement_started IF NOT EXISTS
   FOR (n:PartReplacement) ON (n.started_at);
 

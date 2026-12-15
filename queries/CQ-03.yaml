@@ -1,0 +1,9 @@
+# queries/CQ-03.yaml (책 7.10)
+cq_id: CQ-03
+query: CQ-03.cypher
+params: { unitId: PU-FM-06, from: "2026-03-09T06:41:00+09:00",
+          to: "2026-03-09T08:10:00+09:00", asKnownAt: "2026-03-09T09:00:00+09:00" }
+expect:
+  row_count: 12                       # 1장 김민재의 열두 개
+  count_where:
+    - { order_id: { not: null }, count: 2 }

@@ -1,0 +1,7 @@
+cq_id: CQ-10
+query: CQ-10.cypher
+params: { standId: FL-01HQZ3-DS, at: "2026-03-09T06:41:00+09:00", asKnownAt: "2026-03-09T09:00:00+09:00" }
+expect:
+  row_count: 1
+  must_include_rows:
+    - { part_id: PT-SKF-4417, source: CMMS, assertion: observed, created_by: WE-20260224-0117 }

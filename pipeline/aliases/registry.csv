@@ -2,6 +2,5 @@ notation,source_system,valid_from,valid_to,target_id,target_type,evidence,assert
 F6 구동측 베어링부,DOC,2011-06-01,,FL-01HQZ3-DS,FunctionalLocation,review:seoyun.lee:2026-05-14,asserted
 6번 스탠드,DOC,2011-06-01,,FL-01HQZ3,FunctionalLocation,review:seoyun.lee:2026-05-14,asserted
 F6,DOC,2011-06-01,,FL-01HQZ3,FunctionalLocation,review:seoyun.lee:2026-05-14,asserted
-6번 압연기 구동측,DOC,2011-06-01,,FL-01HQZ3-DS,FunctionalLocation,review:seoyun.lee:2026-05-14,asserted
 3번 스탠드,DOC,2011-06-01,,FL-01HQX9,FunctionalLocation,review:seoyun.lee:2026-05-14,asserted
 3번 스탠드 구동측,DOC,2011-06-01,,FL-01HQX9-DS,FunctionalLocation,review:seoyun.lee:2026-05-14,asserted

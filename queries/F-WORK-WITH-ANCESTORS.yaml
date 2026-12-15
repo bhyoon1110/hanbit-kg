@@ -1,0 +1,9 @@
+# 14.9 장면 B — 7월 17일 3번 스탠드 구동측 베어링 작업이 상위 '3번 스탠드'에 등록되었다
+cq_id: F-WORK-WITH-ANCESTORS
+query: fragments/work_with_ancestors.cypher
+params: { locationId: FL-01HQX9-DS, ancestorHops: 1, from: "2026-07-01T00:00:00+09:00",
+          to: "2026-08-01T00:00:00+09:00", asKnownAt: "2026-08-01T00:00:00+09:00" }
+expect:
+  row_count: 1
+  must_include_rows:
+    - { work_id: WE-20260717-0121, registered_at: FL-01HQX9, registered_at_ancestor: true }

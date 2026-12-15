@@ -1,0 +1,8 @@
+cq_id: CQ-06
+query: CQ-06.cypher
+params: { locationId: FL-01HQZ3-DS, anomalyId: AI-20260309-07, at: "2026-03-09T06:41:00+09:00",
+          asKnownAt: "2026-03-09T09:00:00+09:00" }
+expect:
+  row_count: 2                       # 5년 안. 2017년(옛 코드 FT-06-B) 건은 밖
+  must_include: [AI-20220614-03, AI-20241002-05]
+  must_exclude: [AI-20171120-02]
