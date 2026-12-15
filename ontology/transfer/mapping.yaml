@@ -1,0 +1,11 @@
+# ontology/transfer/mapping.yaml — 범용 개념의 산업별 대응 (책 11.4 표 11-3)
+concepts:
+  ProcessUnit:   {steel_hot_rolling: 스탠드, chem_batch: 반응기, semiconductor: 장비 챔버, food: 살균기}
+  MaterialUnit:  {steel_hot_rolling: 코일, chem_batch: 배치, semiconductor: 웨이퍼(로트 안), food: 생산 로트}
+  Traversal:     {steel_hot_rolling: 스탠드 통과, chem_batch: 반응 단계 수행, semiconductor: 챔버 공정 스텝, food: 살균 공정}
+  DERIVED_FROM:  {steel_hot_rolling: 슬래브→코일→분할, chem_batch: 원료 로트→배치→블렌딩, semiconductor: 로트 분할·병합, food: 원료→반제품→완제품}
+  Part:          {steel_hot_rolling: 작업롤·베어링, chem_batch: 촉매·필터, semiconductor: 부품 키트·포커스 링, food: 가스켓·필터}
+  time_uncertainty_source: {steel_hot_rolling: 통과 기록 지연, chem_batch: 단계 경계의 정의, semiconductor: 장비 로그 동기화, food: 수기 기록}
+cq_transfer:
+  CQ-02: same_meaning         # 주어진 구간에 처리 단위를 통과한 소재
+  CQ-11: redefine             # 짧은 통과를 전제한 겹침 계산 — 반응 단계가 몇 시간인 배치에는 다시 정의

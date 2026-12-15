@@ -1,0 +1,22 @@
+# ontology/modules/steel_hot_rolling/module.yaml (책 11.6)
+module: steel_hot_rolling
+version: 1
+requires_core: ">=2"
+classes:
+  Coil:
+    extends: core.MaterialUnit        # 범용 핵심의 '흐르는 소재'
+    id_pattern: "HR-[0-9]{2}-[0-9]{4}-[0-9]{4}"
+    properties: {grade: string, thickness_mm: float, width_mm: float, produced_at: datetime}
+    computed_states: [in_yard, allocated, held, in_downstream_process, shipped]
+  Slab:
+    extends: core.MaterialUnit
+    id_pattern: "SL-[0-9]{8}-[0-9]{3}"
+  Heat:
+    id_pattern: "HT-[0-9]{6}"
+relations:
+  DERIVED_FROM:
+    domain: Coil
+    range: [Coil, Slab]
+    lineage_kind: [split, rework]     # 계보 사건 종류
+enumerations:
+  part_class: [work_roll, backup_roll, chock, bearing, spindle, edger_roll]

@@ -1,0 +1,101 @@
+# ontology/events.yaml — 사건 종류 (책 4장 4.4·4.8, 5장 5.6, 7장)
+# 참여자 역할 이름이 그래프의 관계 이름이 된다: subject → SUBJECT, occurred_at → OCCURRED_AT ...
+version: 2.0.0
+events:
+  - id: Traversal
+    label: 통과
+    kind: interval
+    open_ended: true
+    participants:
+      - {role: subject, types: [MaterialUnit, Coil], required: true}
+      - {role: occurred_at, types: [ProcessUnit], required: true}
+    times:
+      - {name: started_at, required: true}
+      - {name: ended_at, required: false}
+      - {name: recorded_at, required: true}
+    properties: {time_source: string, time_uncertainty_sec: float}
+
+  - id: AnomalyInterval
+    label: 이상 구간
+    kind: interval
+    open_ended: true              # 끝이 없는 상태를 허용한다
+    id_pattern: "AI-[0-9]{8}-[0-9]{2}"
+    participants:
+      - {role: subject, types: [FunctionalLocation, Part], required: true}
+      - {role: detected_on, types: [Channel], required: true}
+    times:
+      - {name: onset_estimated, required: true, assertion: estimated, method_field: onset_method}
+      - {name: first_observed, required: true, assertion: observed}
+      - {name: ended_at, required: false}
+      - {name: recorded_at, required: true}
+
+  - id: WorkExecution
+    label: 작업 수행
+    kind: interval
+    id_pattern: "WE-[0-9]{8}-[0-9]{4}"
+    participants:
+      - {role: subject, types: [FunctionalLocation, UtilitySystem], required: true}
+      - {role: part_in, types: [Part]}
+      - {role: part_out, types: [Part]}
+      - {role: governed_by, types: [DocumentVersion]}     # 판본을 가리킨다. 문서가 아니라
+    times:
+      - {name: started_at, required: true}
+      - {name: ended_at, required: false}
+      - {name: recorded_at, required: true}
+    properties: {work_type: string, conclusion_code: string, chock_torque: float}
+
+  - id: ConfigChange
+    label: 설정·운전 상태 변경
+    kind: point
+    participants:
+      - {role: subject, types: [FunctionalLocation, ControlUnit, ProcessUnit], required: true}
+    times:
+      - {name: started_at, required: true}
+      - {name: recorded_at, required: true}
+    properties: {work_type: string}
+
+  - id: QualityVerdict
+    label: 품질 판정
+    kind: point
+    participants:
+      - {role: subject, types: [Coil], required: true}
+    times:
+      - {name: judged_at, required: true}
+      - {name: recorded_at, required: true}
+    properties: {defect: string}
+
+  - id: QualityHold
+    label: 품질 보류
+    kind: interval
+    open_ended: true
+    participants:
+      - {role: subject, types: [Coil], required: true}
+    times:
+      - {name: started_at, required: true}
+      - {name: ended_at, required: false}
+      - {name: recorded_at, required: true}
+
+  - id: Observation
+    label: 관측
+    kind: point
+    participants:
+      - {role: subject, types: [FunctionalLocation, Part], required: true}
+      - {role: observed_by, types: [Channel]}
+    times:
+      - {name: observed_at, required: true}
+      - {name: recorded_at, required: true}
+
+  - id: PartReplacement
+    label: 부품 교체
+    kind: point
+    note: WorkExecution(work_type=roll_change 등)의 하위 의미. installedIn 구간을 열고 닫는다.
+    participants:
+      - {role: subject, types: [FunctionalLocation], required: true}
+    times:
+      - {name: started_at, required: true}
+      - {name: recorded_at, required: true}
+
+# 원인 범주 사전(12.9)이 참조하는 사건 유형 (WorkExecution.work_type / ConfigChange.work_type)
+work_types: [roll_change, chock_service, lube_filter_service, lube_pump_service, bearing_replacement,
+             grease_refill, bolt_retorque, assembly_inspection, lube_pressure_adjust, line_restart,
+             inspection]

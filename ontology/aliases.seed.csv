@@ -1,0 +1,9 @@
+notation,source_system,valid_from,valid_to,target_id,target_type,evidence,assertion
+L2_R6_DS_VIB,HISTORIAN,2019-04-01,,CH-HIST-L2_R6_DS_VIB,Channel,tag-map-2019,observed
+STAND_06,PLC,2019-04-01,,CU-PLC3-06,ControlUnit,plc-export-2019,observed
+FM_UNIT_6,MES,2019-04-01,,PU-FM-06,ProcessUnit,mes-master,observed
+EQ-FT-206,CMMS,2019-04-01,,FL-01HQZ3,FunctionalLocation,cmms-master,observed
+FT-06-B,CMMS,2011-06-01,2019-03-31,FL-01HQZ3,FunctionalLocation,reorg-2019-mapping,asserted
+6번 스탠드 구동측,DOC,2011-06-01,,FL-01HQZ3-DS,FunctionalLocation,이서윤 2026-03-09,asserted
+6번 압연기,VERNACULAR,,,FL-01HQZ3,FunctionalLocation,이서윤 2026-03-09,asserted
+6번 압연기,VERNACULAR,,,CU-PLC3-06,ControlUnit,이서윤 2026-03-09,asserted

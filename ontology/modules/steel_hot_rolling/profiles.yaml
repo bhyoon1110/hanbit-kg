@@ -1,0 +1,30 @@
+# ontology/modules/steel_hot_rolling/profiles.yaml (책 11.7, 14.9)
+profiles:
+  finishing_stand:                     # 사상 스탠드 (F1~F7)
+    traversal:
+      time_uncertainty_sec: 1.5        # 6.10절의 값
+      passes_per_traversal: 1
+    baseline:                          # 9.11절 기준 분포의 운전조건 축
+      condition_keys: [grade_group, exit_thickness_band, speed_band]
+      lookback_days: 90
+    explore:                           # 9.10절 한도
+      fanout: 25
+    bearing:
+      wear_min_days: 90                # 12장 근거 규칙이 쓴다
+    work_history:
+      ancestor_hops: 1                 # 14.9 — 베어링 자리에서 스탠드까지
+    cause_categories: [roll_assembly, lubrication, bearing_early, bearing_wear, upstream_material]
+  roughing_mill:                       # 조압연기 (R1, R2)
+    traversal:
+      time_uncertainty_sec: 4.5        # 왕복 패스 사이 기록 공백
+      passes_per_traversal: [3, 5, 7]
+    baseline:
+      condition_keys: [grade_group, slab_width_band, pass_no]
+      lookback_days: 90
+    explore:
+      fanout: 40                       # 에저가 붙어 부품 계층이 한 단계 깊다
+    bearing:
+      wear_min_days: 120
+    work_history:
+      ancestor_hops: 2
+    cause_categories: [roll_assembly, lubrication, bearing_wear, edger, upstream_material]

@@ -1,0 +1,241 @@
+# ontology/core.yaml — 한빛메탈 범용 핵심 명세 (책 3·4·5·7·11·13장)
+#
+# 이 파일이 원천이다. ontology/generated/ 아래의 파일은 모두 여기서 생성되며 손으로 고치지 않는다.
+# 판본 이력
+#   0.3.0  3장 — 객체 종류와 관계의 첫 판
+#   0.4.0  5장 — locatedAt, controls, assignedTo, derivedFrom 추가
+#   0.5.0  7장 — ADDRESSES/RESULTED_IN/Outcome, PASSED_PART(도출) 추가
+#   2.0.0  11장 — 범용 핵심과 도메인 모듈 분리, MaterialUnit 도입 (Coil은 modules/steel_hot_rolling)
+version: 2.0.0
+namespace: hb
+base_iri: https://ontology.hanbit-metal.example/schema#
+
+object_types:
+  - id: FunctionalLocation
+    label: 기능위치
+    definition: 설비 구조 안에서 고정된 자리. 부품이 교체되어도 동일하게 남는다.
+    discriminator: |
+      정비계획과 작업지시가 붙는 대상인가.
+      부품을 교체해도 같은 것으로 남는가.
+    identity: surrogate            # 시스템 코드를 식별자로 쓰지 않는다
+    id_pattern: "FL-[0-9A-Z]{6}(?:-[A-Z]{2})?"
+    properties: {label: string, profile: string, states: string}
+    states: [in_service, out_of_service, decommissioned]
+
+  - id: Part
+    label: 부품
+    definition: 일련번호를 갖고 교체·이설·재생되는 물리적 개체.
+    identity: natural              # 제조사 + 일련번호
+    id_pattern: "PT-[A-Z]+-[0-9A-Z]+"
+    properties: {manufacturer: string, serial_no: string, part_class: string}
+    states: [in_stock, installed, under_repair, scrapped]
+
+  - id: Channel
+    label: 데이터 채널
+    definition: 측정값이 시계열로 축적되는 저장 단위. 값 자체는 그래프에 두지 않는다(5.9).
+    identity: natural
+    id_pattern: "CH-[A-Z]+-[0-9A-Z_]+"
+    properties: {store: string, tag: string, unit: string, measures: string}
+
+  - id: Sensor
+    label: 센서
+    definition: 물리량을 측정해 채널로 내보내는 장치.
+    identity: natural
+    id_pattern: "SN-[A-Z]+-[0-9]+"
+
+  - id: ControlUnit
+    label: 제어 대상
+    definition: 제어시스템이 명령을 내리는 논리적 단위.
+    identity: natural
+    id_pattern: "CU-[A-Z0-9]+-[0-9]+"
+
+  - id: ProcessUnit
+    label: 공정 단위
+    definition: 소재가 통과하는 생산 공정상의 단위.
+    identity: natural
+    id_pattern: "PU-[A-Z]+-[0-9]+"
+    properties: {line: string}
+
+  - id: UtilitySystem
+    label: 공급 계통
+    definition: 윤활·냉각처럼 여러 자리에 무언가를 공급하는 계통.
+    identity: natural
+    id_pattern: "US-[A-Z]+-[0-9]+"
+
+  - id: MaterialUnit
+    label: 흐르는 소재
+    definition: 처리 단위를 지나가는 소재의 추상 종류(11.6). 산업 모듈이 확장한다.
+    abstract: true
+
+  - id: Order
+    label: 주문
+    identity: natural
+    id_pattern: "SO-[0-9]{8}"
+    properties: {customer: string, due_date: date}
+
+  - id: Outcome
+    label: 결과
+    definition: 조치 이후 관측되거나 판정된 결과(7.6, 12.13).
+    properties: {result: string, conclusion_code: string}
+
+  - id: Document
+    label: 문서
+    properties: {doc_type: string, title: string, authority_level: int, owner_role: string}
+  - id: DocumentVersion
+    label: 판본
+    properties: {status: string, approved_at: datetime, effective_from: datetime, effective_to: datetime, grace_until: datetime}
+  - id: Chunk
+    label: 청크
+    properties: {text: string, section: string}
+  - id: Clause
+    label: 조항
+    properties: {number: string, title: string, clause_kind: string}
+  - id: Obligation
+    label: 의무
+    properties: {modality: string, condition: string}
+  - id: InformationSystem
+    label: 정보 시스템
+    id_pattern: "SYS-[A-Z]+"
+
+  - id: Person
+    label: 사람
+    properties: {display_name: string, kind: string}
+  - id: Role
+    label: 역할
+  - id: OrgUnit
+    label: 조직
+  - id: Organization
+    label: 외부 조직
+    properties: {org_kind: string}
+  - id: Decision
+    label: 결정
+
+  - id: Alias
+    label: 별칭
+    definition: 대상이 아니라 대상을 가리키는 표기. 노드로 두는 이유는 6.8절.
+
+relations:
+  - id: contains
+    label: 포함한다
+    from: FunctionalLocation
+    to: FunctionalLocation
+    cardinality: "1:n"
+
+  - id: installedIn
+    label: 설치되어 있다
+    from: Part
+    to: FunctionalLocation
+    cardinality: "n:1"            # 특정 시점 기준
+    temporal: interval            # 유효 구간을 갖는다
+    created_by: WorkExecution     # 이 관계를 만든 사건
+    inverse: hosts
+
+  - id: observes
+    label: 관측한다
+    from: Sensor
+    to: [FunctionalLocation, Part]
+    cardinality: "n:1"
+    temporal: interval
+    qualifiers: [observed_property]
+
+  - id: writesTo
+    label: 값을 기록한다
+    from: Sensor
+    to: Channel
+    cardinality: "1:n"
+    temporal: interval
+
+  - id: mountedAt
+    label: 물리적으로 설치되어 있다
+    from: Sensor
+    to: FunctionalLocation
+    cardinality: "n:1"
+    temporal: interval
+
+  - id: suppliedBy
+    label: 공급을 받는다
+    from: FunctionalLocation
+    to: UtilitySystem
+    cardinality: "n:1"
+    temporal: interval
+    note: 4.11 워크스루에서 추가 (CQ-04의 윤활계통 경로)
+
+  - id: locatedAt
+    label: 자리에서 수행된다
+    from: ProcessUnit
+    to: FunctionalLocation
+    cardinality: "n:1"
+    temporal: interval
+    note: 공정 단위와 기능위치는 다른 객체다(4.3). 이 관계로만 건너간다. (5.7)
+
+  - id: controls
+    label: 제어한다
+    from: ControlUnit
+    to: FunctionalLocation
+    cardinality: "n:1"
+    temporal: interval
+
+  - id: assignedTo
+    label: 주문에 배정되어 있다
+    from: Coil
+    to: Order
+    cardinality: "n:1"
+    temporal: interval
+    bitemporal: true            # "그때 배정되어 있었다고 알던 것"을 물어야 한다
+
+  - id: derivedFrom
+    label: 분할되어 나왔다
+    from: Coil
+    to: [Coil, Slab]
+
+  - id: addresses
+    label: 조치 대상으로 한다
+    from: WorkExecution
+    to: [AnomalyInterval, CauseCandidate]
+
+  - id: resultedIn
+    label: 결과를 낳았다
+    from: WorkExecution
+    to: Outcome
+
+  - id: passedPart
+    label: 그 부품이 있던 스탠드를 지났다
+    from: Coil
+    to: Part
+    derived: true               # 원천에서 적재하지 않는다. quality/derive/coil_passed_part.cypher (7.7)
+
+  - id: refersTo
+    label: 가리킨다
+    from: Alias
+    to: [FunctionalLocation, Part, Channel, ControlUnit, ProcessUnit, Coil, UtilitySystem]
+
+  - id: assignedCustomer
+    label: 주문 고객
+    from: Order
+    to: Organization
+
+# 시간 규칙: 스키마 카드(10.8)와 템플릿 실행기(9.6)가 그대로 쓴다
+temporal_conventions:
+  - "구간 관계의 valid_from은 포함, valid_to는 제외한다. valid_to가 null이면 지금도 유효하다."
+  - "recorded_at은 그래프에 기록된 시각이다. 기준 시각(as_known_at) 이후에 기록된 사실은 보지 않는다."
+  - "모든 질의는 기준 시각 이후에 기록된 사실을 보지 않는다."
+  - "두 구간 [a1,a2)와 [b1,b2)가 겹칠 조건은 a1 < b2 AND b1 < a2 다."
+
+provenance_fields: [source, recorded_at, assertion, record_id, method, rule_id]
+assertion_values: [observed, asserted, inferred, estimated]
+
+alias_types:
+  - id: SystemCode
+    label: 시스템 코드
+    note: 대상이 아니라 대상을 가리키는 표기. 이력을 갖지 않는다.
+    fields: [notation, source_system, valid_from, valid_to, target_id, target_type, evidence, assertion]
+  - id: Vernacular
+    label: 현장 명칭
+    note: 여러 대상을 포괄할 수 있다. 해석 시 모호성을 반환한다.
+
+completeness_assertions:
+  - id: CA-01
+    scope: "WorkExecution where subject in plant:HSM and recorded_at >= 2023-01-01"
+    source_system: CMMS
+    claim: complete
+    verified_by: nightly_reconciliation

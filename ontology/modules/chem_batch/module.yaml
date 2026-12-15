@@ -1,0 +1,8 @@
+# ontology/modules/chem_batch/module.yaml — 화학 배치 모듈 뼈대 (책 11.9)
+# 완성된 타 산업 모듈은 싣지 않는다. 그 모듈의 주인은 그 산업의 현업이다.
+module: chem_batch
+version: 0
+requires_core: ">=2"
+classes:
+  Batch:
+    extends: core.MaterialUnit

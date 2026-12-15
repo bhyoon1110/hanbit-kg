@@ -1,0 +1,11 @@
+# ontology/org.yaml — 사람·역할·조직·결정 (책 13.4, 13.8)
+version: 2.0.0
+relations:
+  - {id: holdsRole, label: 역할을 맡는다, from: Person, to: Role, temporal: interval, bitemporal: true}
+  - {id: inUnit, label: 조직에 속한다, from: Role, to: OrgUnit, temporal: interval}
+  - {id: decidedBy, label: 결정 주체, from: Decision, to: Role}
+  - {id: decidedByPerson, label: 결정한 사람, from: Decision, to: Person}
+  - {id: concerns, label: 결정 대상, from: Decision, to: [FunctionalLocation, DocumentVersion, Clause]}
+  - {id: supersedes, label: 이전 결정을 대체한다, from: Decision, to: Decision}
+roles: [shift_supervisor, reliability_engineer, quality_engineer, data_ai_architect, information_security,
+        control_engineer, data_steward, plant_manager, sales_engineer, document_manager]

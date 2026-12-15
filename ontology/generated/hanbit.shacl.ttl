@@ -1,0 +1,86 @@
+# ontology/generated/hanbit.shacl.ttl — 손으로 고치지 않는다
+@prefix hb: <https://ontology.hanbit-metal.example/schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+hb:FunctionalLocationShape a sh:NodeShape ; sh:targetClass hb:FunctionalLocation ;
+    sh:property [ sh:path hb:id ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^FL-[0-9A-Z]{6}(?:-[A-Z]{2})?$" ] .
+hb:PartShape a sh:NodeShape ; sh:targetClass hb:Part ;
+    sh:property [ sh:path hb:id ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^PT-[A-Z]+-[0-9A-Z]+$" ] .
+hb:ChannelShape a sh:NodeShape ; sh:targetClass hb:Channel ;
+    sh:property [ sh:path hb:id ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^CH-[A-Z]+-[0-9A-Z_]+$" ] .
+hb:SensorShape a sh:NodeShape ; sh:targetClass hb:Sensor ;
+    sh:property [ sh:path hb:id ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^SN-[A-Z]+-[0-9]+$" ] .
+hb:ControlUnitShape a sh:NodeShape ; sh:targetClass hb:ControlUnit ;
+    sh:property [ sh:path hb:id ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^CU-[A-Z0-9]+-[0-9]+$" ] .
+hb:ProcessUnitShape a sh:NodeShape ; sh:targetClass hb:ProcessUnit ;
+    sh:property [ sh:path hb:id ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^PU-[A-Z]+-[0-9]+$" ] .
+hb:UtilitySystemShape a sh:NodeShape ; sh:targetClass hb:UtilitySystem ;
+    sh:property [ sh:path hb:id ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^US-[A-Z]+-[0-9]+$" ] .
+hb:OrderShape a sh:NodeShape ; sh:targetClass hb:Order ;
+    sh:property [ sh:path hb:id ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^SO-[0-9]{8}$" ] .
+hb:InformationSystemShape a sh:NodeShape ; sh:targetClass hb:InformationSystem ;
+    sh:property [ sh:path hb:id ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^SYS-[A-Z]+$" ] .
+hb:CoilShape a sh:NodeShape ; sh:targetClass hb:Coil ;
+    sh:property [ sh:path hb:id ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^HR-[0-9]{2}-[0-9]{4}-[0-9]{4}$" ] .
+hb:SlabShape a sh:NodeShape ; sh:targetClass hb:Slab ;
+    sh:property [ sh:path hb:id ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^SL-[0-9]{8}-[0-9]{3}$" ] .
+hb:HeatShape a sh:NodeShape ; sh:targetClass hb:Heat ;
+    sh:property [ sh:path hb:id ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^HT-[0-9]{6}$" ] .
+hb:AnomalyIntervalShape a sh:NodeShape ; sh:targetClass hb:AnomalyInterval ;
+    sh:property [ sh:path hb:id ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^AI-[0-9]{8}-[0-9]{2}$" ] .
+hb:WorkExecutionShape a sh:NodeShape ; sh:targetClass hb:WorkExecution ;
+    sh:property [ sh:path hb:id ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^WE-[0-9]{8}-[0-9]{4}$" ] .
+hb:TraversalEventShape a sh:NodeShape ; sh:targetClass hb:Traversal ;
+    sh:property [ sh:path hb:subject ; sh:minCount 1 ] ,
+        [ sh:path hb:occurredAt ; sh:minCount 1 ] ,
+        [ sh:path hb:startedAt ; sh:minCount 1 ; sh:datatype xsd:dateTime ] ,
+        [ sh:path hb:recordedAt ; sh:minCount 1 ; sh:datatype xsd:dateTime ] .
+hb:AnomalyIntervalEventShape a sh:NodeShape ; sh:targetClass hb:AnomalyInterval ;
+    sh:property [ sh:path hb:subject ; sh:minCount 1 ] ,
+        [ sh:path hb:detectedOn ; sh:minCount 1 ] ,
+        [ sh:path hb:onsetEstimated ; sh:minCount 1 ; sh:datatype xsd:dateTime ] ,
+        [ sh:path hb:firstObserved ; sh:minCount 1 ; sh:datatype xsd:dateTime ] ,
+        [ sh:path hb:recordedAt ; sh:minCount 1 ; sh:datatype xsd:dateTime ] .
+hb:WorkExecutionEventShape a sh:NodeShape ; sh:targetClass hb:WorkExecution ;
+    sh:property [ sh:path hb:subject ; sh:minCount 1 ] ,
+        [ sh:path hb:startedAt ; sh:minCount 1 ; sh:datatype xsd:dateTime ] ,
+        [ sh:path hb:recordedAt ; sh:minCount 1 ; sh:datatype xsd:dateTime ] .
+hb:ConfigChangeEventShape a sh:NodeShape ; sh:targetClass hb:ConfigChange ;
+    sh:property [ sh:path hb:subject ; sh:minCount 1 ] ,
+        [ sh:path hb:startedAt ; sh:minCount 1 ; sh:datatype xsd:dateTime ] ,
+        [ sh:path hb:recordedAt ; sh:minCount 1 ; sh:datatype xsd:dateTime ] .
+hb:QualityVerdictEventShape a sh:NodeShape ; sh:targetClass hb:QualityVerdict ;
+    sh:property [ sh:path hb:subject ; sh:minCount 1 ] ,
+        [ sh:path hb:judgedAt ; sh:minCount 1 ; sh:datatype xsd:dateTime ] ,
+        [ sh:path hb:recordedAt ; sh:minCount 1 ; sh:datatype xsd:dateTime ] .
+hb:QualityHoldEventShape a sh:NodeShape ; sh:targetClass hb:QualityHold ;
+    sh:property [ sh:path hb:subject ; sh:minCount 1 ] ,
+        [ sh:path hb:startedAt ; sh:minCount 1 ; sh:datatype xsd:dateTime ] ,
+        [ sh:path hb:recordedAt ; sh:minCount 1 ; sh:datatype xsd:dateTime ] .
+hb:ObservationEventShape a sh:NodeShape ; sh:targetClass hb:Observation ;
+    sh:property [ sh:path hb:subject ; sh:minCount 1 ] ,
+        [ sh:path hb:observedAt ; sh:minCount 1 ; sh:datatype xsd:dateTime ] ,
+        [ sh:path hb:recordedAt ; sh:minCount 1 ; sh:datatype xsd:dateTime ] .
+hb:PartReplacementEventShape a sh:NodeShape ; sh:targetClass hb:PartReplacement ;
+    sh:property [ sh:path hb:subject ; sh:minCount 1 ] ,
+        [ sh:path hb:startedAt ; sh:minCount 1 ; sh:datatype xsd:dateTime ] ,
+        [ sh:path hb:recordedAt ; sh:minCount 1 ; sh:datatype xsd:dateTime ] .
+
+hb:C01Shape a sh:NodeShape ; sh:targetClass hb:InstalledIn ;
+    sh:message "C-01: 하나의 기능위치에는 한 시점에 하나의 부품만 설치된다." ;
+    sh:sparql [ sh:select """
+      SELECT $this WHERE {
+        $this hb:installedInTarget ?k ; hb:validFrom ?a1 . OPTIONAL { $this hb:validTo ?a2 }
+        ?o a hb:InstalledIn ; hb:installedInTarget ?k ; hb:validFrom ?b1 . OPTIONAL { ?o hb:validTo ?b2 }
+        FILTER($this != ?o && (!BOUND(?b2) || ?a1 < ?b2) && (!BOUND(?a2) || ?b1 < ?a2))
+      }""" ] .
+
+hb:C02Shape a sh:NodeShape ; sh:targetClass hb:InstalledIn ;
+    sh:message "C-02: 하나의 부품은 동시에 두 자리에 설치될 수 없다." ;
+    sh:sparql [ sh:select """
+      SELECT $this WHERE {
+        $this hb:installedInSource ?k ; hb:validFrom ?a1 . OPTIONAL { $this hb:validTo ?a2 }
+        ?o a hb:InstalledIn ; hb:installedInSource ?k ; hb:validFrom ?b1 . OPTIONAL { ?o hb:validTo ?b2 }
+        FILTER($this != ?o && (!BOUND(?b2) || ?a1 < ?b2) && (!BOUND(?a2) || ?b1 < ?a2))
+      }""" ] .

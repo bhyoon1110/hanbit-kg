@@ -1,0 +1,162 @@
+# ontology/generated/hanbit.ttl — 손으로 고치지 않는다
+@prefix hb:   <https://ontology.hanbit-metal.example/schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+<https://ontology.hanbit-metal.example/schema> a owl:Ontology ; owl:versionInfo "2.0.0" .
+
+hb:FunctionalLocation a owl:Class ;
+    rdfs:comment "설비 구조 안에서 고정된 자리. 부품이 교체되어도 동일하게 남는다."@ko ;
+    rdfs:label "기능위치"@ko .
+hb:Part a owl:Class ;
+    rdfs:comment "일련번호를 갖고 교체·이설·재생되는 물리적 개체."@ko ;
+    rdfs:label "부품"@ko .
+hb:Channel a owl:Class ;
+    rdfs:comment "측정값이 시계열로 축적되는 저장 단위. 값 자체는 그래프에 두지 않는다(5.9)."@ko ;
+    rdfs:label "데이터 채널"@ko .
+hb:Sensor a owl:Class ;
+    rdfs:comment "물리량을 측정해 채널로 내보내는 장치."@ko ;
+    rdfs:label "센서"@ko .
+hb:ControlUnit a owl:Class ;
+    rdfs:comment "제어시스템이 명령을 내리는 논리적 단위."@ko ;
+    rdfs:label "제어 대상"@ko .
+hb:ProcessUnit a owl:Class ;
+    rdfs:comment "소재가 통과하는 생산 공정상의 단위."@ko ;
+    rdfs:label "공정 단위"@ko .
+hb:UtilitySystem a owl:Class ;
+    rdfs:comment "윤활·냉각처럼 여러 자리에 무언가를 공급하는 계통."@ko ;
+    rdfs:label "공급 계통"@ko .
+hb:MaterialUnit a owl:Class ;
+    rdfs:comment "처리 단위를 지나가는 소재의 추상 종류(11.6). 산업 모듈이 확장한다."@ko ;
+    rdfs:label "흐르는 소재"@ko .
+hb:Order a owl:Class ;
+    rdfs:label "주문"@ko .
+hb:Outcome a owl:Class ;
+    rdfs:comment "조치 이후 관측되거나 판정된 결과(7.6, 12.13)."@ko ;
+    rdfs:label "결과"@ko .
+hb:Document a owl:Class ;
+    rdfs:label "문서"@ko .
+hb:DocumentVersion a owl:Class ;
+    rdfs:label "판본"@ko .
+hb:Chunk a owl:Class ;
+    rdfs:label "청크"@ko .
+hb:Clause a owl:Class ;
+    rdfs:label "조항"@ko .
+hb:Obligation a owl:Class ;
+    rdfs:label "의무"@ko .
+hb:InformationSystem a owl:Class ;
+    rdfs:label "정보 시스템"@ko .
+hb:Person a owl:Class ;
+    rdfs:label "사람"@ko .
+hb:Role a owl:Class ;
+    rdfs:label "역할"@ko .
+hb:OrgUnit a owl:Class ;
+    rdfs:label "조직"@ko .
+hb:Organization a owl:Class ;
+    rdfs:label "외부 조직"@ko .
+hb:Decision a owl:Class ;
+    rdfs:label "결정"@ko .
+hb:Alias a owl:Class ;
+    rdfs:comment "대상이 아니라 대상을 가리키는 표기. 노드로 두는 이유는 6.8절."@ko ;
+    rdfs:label "별칭"@ko .
+hb:Batch a owl:Class ;
+    rdfs:subClassOf hb:MaterialUnit ;
+    rdfs:label "Batch"@ko .
+hb:Coil a owl:Class ;
+    rdfs:subClassOf hb:MaterialUnit ;
+    rdfs:label "Coil"@ko .
+hb:Slab a owl:Class ;
+    rdfs:subClassOf hb:MaterialUnit ;
+    rdfs:label "Slab"@ko .
+hb:Heat a owl:Class ;
+    rdfs:label "Heat"@ko .
+
+hb:Traversal a owl:Class ; rdfs:subClassOf hb:Event ; rdfs:label "통과"@ko .
+hb:AnomalyInterval a owl:Class ; rdfs:subClassOf hb:Event ; rdfs:label "이상 구간"@ko .
+hb:WorkExecution a owl:Class ; rdfs:subClassOf hb:Event ; rdfs:label "작업 수행"@ko .
+hb:ConfigChange a owl:Class ; rdfs:subClassOf hb:Event ; rdfs:label "설정·운전 상태 변경"@ko .
+hb:QualityVerdict a owl:Class ; rdfs:subClassOf hb:Event ; rdfs:label "품질 판정"@ko .
+hb:QualityHold a owl:Class ; rdfs:subClassOf hb:Event ; rdfs:label "품질 보류"@ko .
+hb:Observation a owl:Class ; rdfs:subClassOf hb:Event ; rdfs:label "관측"@ko .
+hb:PartReplacement a owl:Class ; rdfs:subClassOf hb:Event ; rdfs:label "부품 교체"@ko .
+hb:Event a owl:Class .
+
+hb:contains a owl:ObjectProperty ; rdfs:label "포함한다"@ko ;
+    rdfs:domain [ owl:unionOf ( hb:FunctionalLocation ) ] ; rdfs:range [ owl:unionOf ( hb:FunctionalLocation ) ] .
+hb:InstalledIn a owl:Class ; rdfs:label "설치되어 있다 (구간)"@ko .
+hb:installedInSource a owl:ObjectProperty ; rdfs:domain hb:InstalledIn .
+hb:installedInTarget a owl:ObjectProperty ; rdfs:domain hb:InstalledIn .
+hb:Observes a owl:Class ; rdfs:label "관측한다 (구간)"@ko .
+hb:observesSource a owl:ObjectProperty ; rdfs:domain hb:Observes .
+hb:observesTarget a owl:ObjectProperty ; rdfs:domain hb:Observes .
+hb:WritesTo a owl:Class ; rdfs:label "값을 기록한다 (구간)"@ko .
+hb:writesToSource a owl:ObjectProperty ; rdfs:domain hb:WritesTo .
+hb:writesToTarget a owl:ObjectProperty ; rdfs:domain hb:WritesTo .
+hb:MountedAt a owl:Class ; rdfs:label "물리적으로 설치되어 있다 (구간)"@ko .
+hb:mountedAtSource a owl:ObjectProperty ; rdfs:domain hb:MountedAt .
+hb:mountedAtTarget a owl:ObjectProperty ; rdfs:domain hb:MountedAt .
+hb:SuppliedBy a owl:Class ; rdfs:label "공급을 받는다 (구간)"@ko .
+hb:suppliedBySource a owl:ObjectProperty ; rdfs:domain hb:SuppliedBy .
+hb:suppliedByTarget a owl:ObjectProperty ; rdfs:domain hb:SuppliedBy .
+hb:LocatedAt a owl:Class ; rdfs:label "자리에서 수행된다 (구간)"@ko .
+hb:locatedAtSource a owl:ObjectProperty ; rdfs:domain hb:LocatedAt .
+hb:locatedAtTarget a owl:ObjectProperty ; rdfs:domain hb:LocatedAt .
+hb:Controls a owl:Class ; rdfs:label "제어한다 (구간)"@ko .
+hb:controlsSource a owl:ObjectProperty ; rdfs:domain hb:Controls .
+hb:controlsTarget a owl:ObjectProperty ; rdfs:domain hb:Controls .
+hb:AssignedTo a owl:Class ; rdfs:label "주문에 배정되어 있다 (구간)"@ko .
+hb:assignedToSource a owl:ObjectProperty ; rdfs:domain hb:AssignedTo .
+hb:assignedToTarget a owl:ObjectProperty ; rdfs:domain hb:AssignedTo .
+hb:derivedFrom a owl:ObjectProperty ; rdfs:label "분할되어 나왔다"@ko ;
+    rdfs:domain [ owl:unionOf ( hb:Coil ) ] ; rdfs:range [ owl:unionOf ( hb:Coil hb:Slab ) ] .
+hb:addresses a owl:ObjectProperty ; rdfs:label "조치 대상으로 한다"@ko ;
+    rdfs:domain [ owl:unionOf ( hb:WorkExecution ) ] ; rdfs:range [ owl:unionOf ( hb:AnomalyInterval hb:CauseCandidate ) ] .
+hb:resultedIn a owl:ObjectProperty ; rdfs:label "결과를 낳았다"@ko ;
+    rdfs:domain [ owl:unionOf ( hb:WorkExecution ) ] ; rdfs:range [ owl:unionOf ( hb:Outcome ) ] .
+hb:passedPart a owl:ObjectProperty ; rdfs:label "그 부품이 있던 스탠드를 지났다"@ko ;
+    rdfs:domain [ owl:unionOf ( hb:Coil ) ] ; rdfs:range [ owl:unionOf ( hb:Part ) ] .
+hb:refersTo a owl:ObjectProperty ; rdfs:label "가리킨다"@ko ;
+    rdfs:domain [ owl:unionOf ( hb:Alias ) ] ; rdfs:range [ owl:unionOf ( hb:FunctionalLocation hb:Part hb:Channel hb:ControlUnit hb:ProcessUnit hb:Coil hb:UtilitySystem ) ] .
+hb:assignedCustomer a owl:ObjectProperty ; rdfs:label "주문 고객"@ko ;
+    rdfs:domain [ owl:unionOf ( hb:Order ) ] ; rdfs:range [ owl:unionOf ( hb:Organization ) ] .
+hb:hasVersion a owl:ObjectProperty ; rdfs:label "판본을 갖는다"@ko ;
+    rdfs:domain [ owl:unionOf ( hb:Document ) ] ; rdfs:range [ owl:unionOf ( hb:DocumentVersion ) ] .
+hb:hasChunk a owl:ObjectProperty ; rdfs:label "청크를 갖는다"@ko ;
+    rdfs:domain [ owl:unionOf ( hb:DocumentVersion ) ] ; rdfs:range [ owl:unionOf ( hb:Chunk ) ] .
+hb:mentions a owl:ObjectProperty ; rdfs:label "언급한다"@ko ;
+    rdfs:domain [ owl:unionOf ( hb:Chunk ) ] ; rdfs:range [ owl:unionOf ( hb:FunctionalLocation hb:Part hb:Coil hb:WorkExecution ) ] .
+hb:hasClause a owl:ObjectProperty ; rdfs:label "조항을 갖는다"@ko ;
+    rdfs:domain [ owl:unionOf ( hb:DocumentVersion ) ] ; rdfs:range [ owl:unionOf ( hb:Clause ) ] .
+hb:revises a owl:ObjectProperty ; rdfs:label "이전 판본의 같은 조항"@ko ;
+    rdfs:domain [ owl:unionOf ( hb:Clause ) ] ; rdfs:range [ owl:unionOf ( hb:Clause ) ] .
+hb:appliesTo a owl:ObjectProperty ; rdfs:label "적용된다"@ko ;
+    rdfs:domain [ owl:unionOf ( hb:Clause ) ] ; rdfs:range [ owl:unionOf ( hb:InformationSystem hb:ProcessUnit hb:FunctionalLocation hb:Role ) ] .
+hb:imposes a owl:ObjectProperty ; rdfs:label "의무를 부과한다"@ko ;
+    rdfs:domain [ owl:unionOf ( hb:Clause ) ] ; rdfs:range [ owl:unionOf ( hb:Obligation ) ] .
+hb:binds a owl:ObjectProperty ; rdfs:label "역할을 묶는다"@ko ;
+    rdfs:domain [ owl:unionOf ( hb:Obligation ) ] ; rdfs:range [ owl:unionOf ( hb:Role ) ] .
+hb:cites a owl:ObjectProperty ; rdfs:label "인용한다"@ko ;
+    rdfs:domain [ owl:unionOf ( hb:Clause ) ] ; rdfs:range [ owl:unionOf ( hb:Clause ) ] .
+hb:partOfClause a owl:ObjectProperty ; rdfs:label "조항의 일부다"@ko ;
+    rdfs:domain [ owl:unionOf ( hb:Chunk ) ] ; rdfs:range [ owl:unionOf ( hb:Clause ) ] .
+hb:with a owl:ObjectProperty ; rdfs:label "계약 상대방"@ko ;
+    rdfs:domain [ owl:unionOf ( hb:Document ) ] ; rdfs:range [ owl:unionOf ( hb:Organization ) ] .
+hb:HoldsRole a owl:Class ; rdfs:label "역할을 맡는다 (구간)"@ko .
+hb:holdsRoleSource a owl:ObjectProperty ; rdfs:domain hb:HoldsRole .
+hb:holdsRoleTarget a owl:ObjectProperty ; rdfs:domain hb:HoldsRole .
+hb:InUnit a owl:Class ; rdfs:label "조직에 속한다 (구간)"@ko .
+hb:inUnitSource a owl:ObjectProperty ; rdfs:domain hb:InUnit .
+hb:inUnitTarget a owl:ObjectProperty ; rdfs:domain hb:InUnit .
+hb:decidedBy a owl:ObjectProperty ; rdfs:label "결정 주체"@ko ;
+    rdfs:domain [ owl:unionOf ( hb:Decision ) ] ; rdfs:range [ owl:unionOf ( hb:Role ) ] .
+hb:decidedByPerson a owl:ObjectProperty ; rdfs:label "결정한 사람"@ko ;
+    rdfs:domain [ owl:unionOf ( hb:Decision ) ] ; rdfs:range [ owl:unionOf ( hb:Person ) ] .
+hb:concerns a owl:ObjectProperty ; rdfs:label "결정 대상"@ko ;
+    rdfs:domain [ owl:unionOf ( hb:Decision ) ] ; rdfs:range [ owl:unionOf ( hb:FunctionalLocation hb:DocumentVersion hb:Clause ) ] .
+hb:supersedes a owl:ObjectProperty ; rdfs:label "이전 결정을 대체한다"@ko ;
+    rdfs:domain [ owl:unionOf ( hb:Decision ) ] ; rdfs:range [ owl:unionOf ( hb:Decision ) ] .
+
+hb:validFrom a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+hb:validTo a owl:DatatypeProperty ; rdfs:range xsd:dateTime .
+hb:recordedAt a owl:DatatypeProperty ; rdfs:range xsd:dateTime .

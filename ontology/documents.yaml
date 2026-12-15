@@ -1,0 +1,21 @@
+# ontology/documents.yaml — 문서·판본·조항·의무, 정보 시스템 (책 9.7, 13.7)
+version: 2.0.0
+relations:
+  - {id: hasVersion, label: 판본을 갖는다, from: Document, to: DocumentVersion}
+  - {id: hasChunk, label: 청크를 갖는다, from: DocumentVersion, to: Chunk, qualifiers: [seq]}
+  - {id: mentions, label: 언급한다, from: Chunk, to: [FunctionalLocation, Part, Coil, WorkExecution], qualifiers: [method, rule_id, confidence, parts, assertion, recorded_at]}
+  - {id: hasClause, label: 조항을 갖는다, from: DocumentVersion, to: Clause, qualifiers: [seq]}
+  - {id: revises, label: 이전 판본의 같은 조항, from: Clause, to: Clause, qualifiers: [change]}
+  - {id: appliesTo, label: 적용된다, from: Clause, to: [InformationSystem, ProcessUnit, FunctionalLocation, Role], qualifiers: [method, assertion]}
+  - {id: imposes, label: 의무를 부과한다, from: Clause, to: Obligation}
+  - {id: binds, label: 역할을 묶는다, from: Obligation, to: Role}
+  - {id: cites, label: 인용한다, from: Clause, to: Clause}
+  - {id: partOfClause, label: 조항의 일부다, from: Chunk, to: Clause}
+  - {id: with, label: 계약 상대방, from: Document, to: Organization}
+document_status: [draft, approved, effective, superseded, retired]
+authority_levels:
+  1: 사규·정책
+  2: 표준
+  3: 절차서
+  4: 지침·양식
+clause_unit_doc_types: [policy, standard, procedure, contract]   # 13.3: 조항 단위로 다루는 문서
