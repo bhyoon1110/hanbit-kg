@@ -1,0 +1,9 @@
+# ontology/standards/vib_bearing_warn_fm.yaml — 관리 기준 정의 (책 14.11)
+# 여러 곳에서 쓰는 숫자는 판본과 주인이 있는 정의로 올린다. 사용처는 ops/change/usages.yaml에 등록한다.
+id: STD-VIB-WARN-FM
+label_ko: 사상 스탠드 베어링 진동 경고값
+unit: mm/s
+owner: reliability_engineering
+versions:
+  - { value: 4.5, source_clause: STD-VIB-v2-3.1, effective_from: "2023-01-10T00:00:00+09:00", effective_to: "2026-07-08T00:00:00+09:00" }
+  - { value: 4.0, source_clause: STD-VIB-v3-3.1, effective_from: "2026-07-08T00:00:00+09:00" }

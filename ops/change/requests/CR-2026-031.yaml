@@ -1,0 +1,13 @@
+# ops/change/requests/CR-2026-031.yaml (책 14.11)
+id: CR-2026-031
+title: 공정 단위와 기능위치의 대응을 품질 추적 기준으로 정리
+targets:
+  - { kind: ontology_relation, ref: core.LOCATED_AT, op: modify }
+  - { kind: query_template, ref: CQ-02, op: modify }
+proposed_by: { role: quality_engineer }
+owner_layer: core                     # 14.4절 표의 층
+rationale: |
+  품질 추적 단위(공정 단위)와 정비 단위(기능위치)를 분리 유지하고,
+  설비 개조 기간을 포함해 둘의 대응을 유효 구간과 함께 기록한다.
+  7.11절 충돌의 해소안.
+diff_ref: ontology/core.yaml@cr-2026-031

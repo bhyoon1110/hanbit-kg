@@ -1,0 +1,20 @@
+# access/policies.yaml (책 13.9)
+version: 3                           # 원격접속 정책 3판과 함께 개정
+owner_role: information_security
+scopes:
+  plant_hsm:                  { grant_to: { kind: employee, unit: hot_strip_mill } }
+  "customer:{org}":           { grant_to: { kind: employee,
+                                            roles: [quality_engineer, sales_engineer],
+                                            assigned_customer: "{org}" } }
+  "vendor_contract:{contract}": { grant_to: { kind: vendor, contract: "{contract}" } }
+labels:
+  Coil:              { scope_from: [plant_hsm] }
+  Order:             { scope_from: ["customer:{order.customer}"] }
+  DocumentVersion:
+    by_doc_type:
+      customer_spec: { scope_from: ["customer:{doc.counterparty}"] }
+      contract:      { scope_from: [plant_hsm, "vendor_contract:{doc.id}"] }
+      procedure:     { scope_from: [plant_hsm, "vendor_contract:{doc.cited_by_contract}"] }
+      report:        { scope_from: [plant_hsm] }
+  Person:            { scope_from: [], hidden: true }      # 사람은 역할로만 보인다
+default: { scope_from: [plant_hsm] }

@@ -31,6 +31,9 @@ from llm.verify import Problem, verify
 from queries import oracle
 
 
+DOC_WORDS = ("사양", "조항", "절차", "기준서", "규정")
+
+
 def access_filter(rows: list[dict], principal) -> list[dict]:
     """9.6: 지금은 항등 함수. 13장 access/filter.py가 이 자리를 교체한다."""
     if principal is None or not hasattr(principal, "filter_rows"):
@@ -121,6 +124,13 @@ class GraphRAG:
     def answer(self, question: str, as_known_at: str | datetime, principal=None) -> AnswerResult:
         ak = as_known_at if isinstance(as_known_at, datetime) else datetime.fromisoformat(as_known_at)
         res = AnswerResult("withheld", question)
+        from ops.deploy.switches import is_on
+        if is_on("system_off"):
+            res.status, res.follow_up = "degraded", "시스템이 운영 스위치로 꺼져 있습니다."
+            return res
+        if is_on("model_calls_off"):
+            from llm.clients.offline import OfflineClient
+            self.gw._client = OfflineClient(fail=True)   # 템플릿 결과만 보여 주는 최소 모드 (해석·서술 없음)
         tick = time.monotonic
 
         # ① 대상 이름 추출
@@ -170,6 +180,17 @@ class GraphRAG:
                                   assertion="observed", method="summary", as_known_at=ak)
             except (ValueError, TypeError):
                 pass
+        # 문서 근거 (9.7): 질문이 문서·조항을 묻는 경우에만. 효력 있는 판본만, 권한 안에서만.
+        if any(w in question for w in DOC_WORDS):
+            from graphrag.docs.search import search
+            hits = search(self.g, question, k=8, at=ak, require_effective=True)
+            if principal is not None:
+                from access.filter import filter_chunks
+                hits = filter_chunks(hits, principal, self.g)
+            for ch, score in hits:
+                res.ledger.record("document", "doc.search", {"q": question}, {"chunk_id": ch.id, "text": ch.get("text"),
+                                  "version_id": ch.get("version_id"), "score": score}, assertion="document",
+                                  method="search", as_known_at=ak, principal=getattr(principal, "id", None))
         res.timings_ms["collect"] = int((tick() - t0) * 1000)
 
         # ⑤ 조립 → ⑥ 서술
@@ -199,6 +220,10 @@ class GraphRAG:
             ans = GroundedAnswer(status="partial" if len(bad) < len(ans.claims) else "withheld",
                                  claims=[c for i, c in enumerate(ans.claims) if i not in bad],
                                  withheld_reason=f"근거 검증 실패 {len(bad)}건 제거")
+        if principal is not None and any(r.get("_masked") for r in rows):
+            ans.claims.append(Claim(text="권한 범위 밖의 항목은 가리고 셌다.", kind=ClaimKind.GENERAL))
+        elif principal is not None:
+            ans.claims.append(Claim(text="이 답은 질문한 사람의 접근 범위 안에서 계산했다.", kind=ClaimKind.GENERAL))
         res.answer = ans
         if res.status != "degraded":
             res.status = ans.status

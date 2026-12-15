@@ -39,6 +39,10 @@ class Agent:
         res.plan, res.plan_errors = plan, validate_plan(plan, self.tools)
         if res.plan_errors or plan.ends_with != "propose":
             return res
+        from ops.deploy.switches import is_on
+        if is_on("proposals_off"):                 # 운영 스위치: 조회와 설명만 남긴다
+            res.plan_errors.append("proposals_off")
+            return res
         step = plan.steps[-1]
         action = self.actions[step.tool.removeprefix("propose_")]
         candidates = [r["coil_id"] for r in ans.table if "coil_id" in r]

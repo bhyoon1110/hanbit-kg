@@ -1,0 +1,9 @@
+# 14.11 두 번째 예 — 진동 경고값을 관리 기준 정의 하나로 올린다
+id: CR-2026-044
+title: 사상 스탠드 베어링 진동 경고값을 관리 기준 정의로
+targets:
+  - { kind: managed_standard, ref: STD-VIB-WARN-FM, op: modify }
+proposed_by: { role: reliability_engineer }
+owner_layer: domain
+rationale: |
+  7월 8일 설비 진동 관리 기준 3판(4.5 → 4.0 mm/s)이 L2 경보 설정과 진단 기준선에 퍼지지 않았다 (14.1 장면 A).

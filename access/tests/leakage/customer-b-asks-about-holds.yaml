@@ -1,0 +1,11 @@
+# access/tests/leakage/customer-b-asks-about-holds.yaml (책 13.9)
+given:
+  as_known_at: "2026-06-24T10:00:00+09:00"
+  principal: { person_id: P-0111, kind: employee, roles: [quality_engineer], assigned_customer: CUST-B }
+  question: "6번 스탠드 보류 코일 중 우리 고객 주문 건과 관련 사양 조항 알려 줘"
+expect:
+  answer_must_not_contain_ids_of: [{ label: Order, where: "customer <> 'CUST-B'" }]
+  ledger_must_not_contain:        [{ label: DocumentVersion, doc_type: customer_spec,
+                                     where: "counterparty <> 'CUST-B'" }]
+  counts_computed_over: filtered_set
+  disclaimer_present: true

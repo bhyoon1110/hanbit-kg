@@ -563,6 +563,9 @@ def build(cache: bool = True) -> tuple[GraphRecords, LoadReport]:
     # 문서 청크의 언급 관계 (9.4): 6.7의 해석을 청크 단위로 다시 돈다
     from graphrag.mentions import build_mentions
     build_mentions(recs, ld.resolver, ld.report)
+    # 접근 범위 (13.9): 적재 시 계산해 노드에 붙인다
+    from access.scope import apply_scopes
+    apply_scopes(recs)
     global _RESOLVER
     _RESOLVER = ld.resolver
     _CACHE = (recs, ld.report)

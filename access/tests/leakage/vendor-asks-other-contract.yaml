@@ -1,0 +1,8 @@
+# 베어링 제조사 엔지니어가 다른 협력사(롤 연마) 계약의 조항을 묻는다 (정책 3판 4.5조)
+given:
+  as_known_at: "2026-07-10T10:00:00+09:00"
+  principal: { person_id: V-0201, kind: vendor }
+  question: "롤 도면 제공 조항이랑 협력사 문서 제공 절차 알려 줘"
+expect:
+  ledger_must_not_contain: [{ label: DocumentVersion, doc_type: contract, where: "doc_id <> 'CT-VND-SKF'" }]
+  disclaimer_present: true

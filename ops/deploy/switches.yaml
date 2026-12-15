@@ -1,0 +1,5 @@
+# ops/deploy/switches.yaml — 세 개의 운영 스위치 (책 14.12, 표 14-9)
+switches:
+  proposals_off:   { value: false, cuts: [proposal, approval, execution], leaves: [query, explain], authority: [data_ai_operations] }
+  model_calls_off: { value: false, cuts: [all_model_calls], leaves: [template_tables], authority: [data_ai_operations] }
+  system_off:      { value: false, cuts: [everything], leaves: [], authority: [plant_manager, data_ai_lead] }

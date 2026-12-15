@@ -1,0 +1,17 @@
+# ops/change/usages.yaml — 그래프 밖의 사용처 등록부 (책 14.11)
+# 등록되지 않은 외부 사용처는 영향 분석에 나타나지 않는다 (운전원 손 메모, 협력사 엑셀 표).
+usages:
+  - id: USE-L2-ALARM
+    standard: STD-VIB-WARN-FM
+    system: SYS-HIST
+    where: data/sources/historian/alarm_settings.csv
+    column: WARN
+    filter: { TAG_regex: "^L2_R[1-7]_(DS|OS)_VIB$" }
+    owner: control_engineering
+  - id: USE-DIAG-BASELINE
+    standard: STD-VIB-WARN-FM
+    system: hanbit-kg
+    where: data/sources/historian/baseline_90d.csv
+    column: WARN
+    filter: { TAG_regex: "^L2_R6_DS_VIB$" }
+    owner: data_ai_architecture
