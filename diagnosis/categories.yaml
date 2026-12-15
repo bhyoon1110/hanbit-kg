@@ -1,0 +1,42 @@
+# diagnosis/categories.yaml — 원인 범주 사전 (책 12.9)
+version: 1
+categories:
+  roll_assembly:
+    label_ko: 작업롤 조립 편차
+    profiles: [finishing_stand, roughing_mill]
+    from_events: [roll_change, chock_service]            # events.yaml 유형
+    from_parts:  [work_roll, chock]                      # part_class (11.6)
+    from_history_conclusions: [assembly_adjusted]        # 과거 보고서 결론 코드
+    mechanism_prompt: mech/roll_assembly                 # general 서술용
+    checks: [chock_torque_record, assembly_inspection]
+    owner: reliability_engineering
+  lubrication:
+    label_ko: 윤활 공급 불안정
+    profiles: [finishing_stand, roughing_mill]
+    from_events: [lube_filter_service, lube_pump_service]
+    via_relations: [SUPPLIED_BY]                         # 4.11절에서 추가한 관계
+    from_history_conclusions: [lube_adjusted]
+    mechanism_prompt: mech/lubrication
+    checks: [lube_pressure_trend, lube_pressure_adjust]
+    owner: reliability_engineering
+  bearing_early:
+    label_ko: 베어링 초기 불량
+    from_parts: [bearing]
+    requires: { installed_within_days: 30 }
+    checks: [vendor_remote_diagnosis, bearing_inspection]
+    owner: reliability_engineering
+  bearing_wear:
+    label_ko: 베어링 열화
+    from_parts: [bearing]
+    owner: reliability_engineering
+  upstream_material:
+    label_ko: 상류 소재 조건
+    from_templates: [diag.upstream_mix]
+    owner: quality_engineering
+checks:
+  chock_torque_record:     { label_ko: 04:55 교체 작업의 초크 체결 토크 기록, cost: low, needs_stop: false, discriminates: [roll_assembly, lubrication] }
+  lube_pressure_trend:     { label_ko: 윤활 공급 압력 추세 상세, cost: low, needs_stop: false, discriminates: [lubrication, roll_assembly] }
+  assembly_inspection:     { label_ko: 다음 정지 시 조립 상태 점검, cost: medium, needs_stop: true,  discriminates: [roll_assembly, lubrication] }
+  lube_pressure_adjust:    { label_ko: 윤활 공급 압력 재조정, cost: medium, needs_stop: true,  discriminates: [lubrication, roll_assembly] }
+  vendor_remote_diagnosis: { label_ko: 제조사 원격 진단, cost: medium, needs_stop: false, discriminates: [bearing_early, bearing_wear] }
+  bearing_inspection:      { label_ko: 베어링 분해 점검, cost: high, needs_stop: true, discriminates: [bearing_early, bearing_wear] }

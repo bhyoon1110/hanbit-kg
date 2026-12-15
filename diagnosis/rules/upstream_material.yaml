@@ -1,0 +1,13 @@
+# diagnosis/rules/upstream_material.yaml (책 표 12-8)
+rules:
+  R-UPM-01:
+    category: upstream_material
+    query: { template: diag.upstream_mix }
+    when: "not result['significant']"
+    direction: contradict
+    strength: medium
+    accept_assertions: [observed, inferred]
+    rationale: "이상 구간 통과 코일의 강종·두께 분포가 90일 기준과 다르지 않으면 소재 원인 가능성은 낮다."
+    owner: quality_engineering
+    author: 김민재
+    valid_from: 2026-06-15

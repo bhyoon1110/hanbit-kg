@@ -1,0 +1,38 @@
+# diagnosis/rules/bearing.yaml (책 12.10)
+rules:
+  R-BRG-W-01:
+    category: bearing_wear
+    query: { template: CQ-01, project: [part_id, installed_from] }
+    when: "any(r['part_class'] == 'bearing' and days_between(r['valid_from'], anomaly['onset']) < profile['bearing']['wear_min_days'] for r in rows)"
+    direction: contradict
+    strength: strong
+    excludes: true                         # 필요조건 위반 → 배제
+    accept_assertions: [observed]
+    rationale: "열화는 누적 운전이 일정 수준을 넘어야 성립한다. 기준값은 설비 표준을 따른다."
+    owner: reliability_engineering
+    author: 이서윤
+    valid_from: 2026-06-15
+
+  R-BRG-E-01:
+    category: bearing_early
+    query: { template: Q-VENDOR-EARLY-ANOMALY }   # 10.8절에서 승격된 템플릿
+    when: "count(rows) >= 2"
+    direction: support
+    strength: medium
+    accept_assertions: [observed, inferred]
+    rationale: "같은 제조사 부품이 다른 자리에서 같은 시기에 이상을 보였다."
+    owner: reliability_engineering
+    author: 이서윤
+    valid_from: 2026-06-15
+
+  R-BRG-E-02:
+    category: bearing_early
+    query: { tool: ts.summarize, args: { channel_role: vibration, window: anomaly_plus_2h } }
+    when: "summary['trend_after_peak'] == 'declining' and summary['return_to_baseline_min'] is not None and summary['return_to_baseline_min'] < 120"
+    direction: contradict
+    strength: strong
+    accept_assertions: [observed]
+    rationale: "베어링 결함으로 생긴 진동은 운전 중 스스로 기준선으로 돌아오지 않는다 (현장 경험, 과거 사례 2건과 대조)."
+    owner: reliability_engineering
+    author: 이서윤
+    valid_from: 2026-06-15

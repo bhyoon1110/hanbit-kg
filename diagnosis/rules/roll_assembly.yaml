@@ -1,0 +1,35 @@
+# diagnosis/rules/roll_assembly.yaml (책 표 12-8)
+rules:
+  R-ASM-01:
+    category: roll_assembly
+    query: { template: CQ-04 }
+    when: "any(r['work_type'] in category['from_events'] for r in rows)"
+    direction: support
+    strength: weak
+    accept_assertions: [observed, inferred]
+    rationale: "이상 72시간 안에 작업롤 교체가 선행했다. 선행은 후보를 좁히지만 원인을 입증하지 않는다(1장)."
+    owner: reliability_engineering
+    author: 이서윤
+    valid_from: 2026-06-15
+  R-ASM-02:
+    category: roll_assembly
+    query: { tool: ts.summarize, args: { channel_role: load_deviation, window: anomaly } }
+    when: "summary['peak'] > summary['baseline_p95']"
+    direction: support
+    strength: strong
+    accept_assertions: [observed]
+    rationale: "조립 편차는 좌우 압연 하중의 편차로 먼저 나타난다."
+    owner: reliability_engineering
+    author: 이서윤
+    valid_from: 2026-06-15
+  R-ASM-03:
+    category: roll_assembly
+    query: { template: CQ-04 }
+    when: "any(r['work_type'] == 'roll_change' and r['chock_torque'] is None for r in rows)"
+    direction: unknown
+    check: chock_torque_record              # 확인 불가 — 판별 확인의 상태를 no_record로
+    accept_assertions: [observed, inferred]
+    rationale: "직전 교체의 체결 토크 기록이 없으면 조립 편차를 직접 확인할 수 없다."
+    owner: reliability_engineering
+    author: 이서윤
+    valid_from: 2026-06-15

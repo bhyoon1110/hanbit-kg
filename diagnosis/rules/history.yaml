@@ -1,0 +1,24 @@
+# diagnosis/rules/history.yaml — 모든 범주에 걸리는 이력 규칙 (책 12.10, 12.13)
+rules:
+  R-HIST-01:
+    category: "*"
+    query: { template: CQ-06 }
+    when: "count_resolved(rows, category) >= 1"
+    direction: support
+    strength: medium
+    accept_assertions: [observed, inferred, asserted]     # 보고서 결론은 asserted
+    rationale: "같은 자리의 과거 유사 이상이 이 범주의 조치로 해소되었다."
+    owner: reliability_engineering
+    author: 이서윤
+    valid_from: 2026-06-15
+  R-OUT-01:
+    category: "*"
+    query: { tool: outcome.current }
+    when: "count_resolved(rows, category) >= 1"
+    direction: support
+    strength: medium
+    accept_assertions: [asserted, observed]
+    rationale: "이번 이상에 대한 이 범주의 조치가 '조치 후 해소'로 기록되었다 (12.13 결과 기록)."
+    owner: reliability_engineering
+    author: 이서윤
+    valid_from: 2026-06-15

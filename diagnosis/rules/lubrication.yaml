@@ -1,0 +1,36 @@
+# diagnosis/rules/lubrication.yaml (책 표 12-8)
+rules:
+  R-LUB-01:
+    category: lubrication
+    query: { template: CQ-04 }
+    when: "any(r['work_type'] in category['from_events'] for r in rows)"
+    direction: support
+    strength: weak
+    accept_assertions: [observed, inferred]
+    rationale: "공급원 정비가 이상 72시간 안에 있었다 (SUPPLIED_BY 경유)."
+    owner: reliability_engineering
+    author: 이서윤
+    valid_from: 2026-06-15
+  R-LUB-02:
+    category: lubrication
+    query: { tool: ts.summarize, args: { channel_role: lube_pressure, window: anomaly } }
+    when: "summary['min'] >= summary['range_low'] and summary['peak'] <= summary['range_high']"
+    direction: contradict
+    strength: medium
+    check: lube_pressure_trend              # 이 규칙이 돈 것으로 '이미 반영됨'
+    accept_assertions: [observed]
+    rationale: "공급 압력이 기준 범위 안이면 윤활 부족 가능성은 낮다. (하한 근처는 이 규칙이 보지 않는다 — 12.5)"
+    owner: reliability_engineering
+    author: 이서윤
+    valid_from: 2026-06-15
+  R-LUB-03:
+    category: lubrication
+    query: { tool: ts.summarize, args: { channel_role: bearing_temperature, window: anomaly } }
+    when: "summary['rise_after_onset_min'] is not None and summary['rise_after_onset_min'] <= 10"
+    direction: support
+    strength: medium
+    accept_assertions: [observed]
+    rationale: "윤활이 불안정하면 진동 직후 베어링 온도가 따라 오른다."
+    owner: reliability_engineering
+    author: 이서윤
+    valid_from: 2026-06-15

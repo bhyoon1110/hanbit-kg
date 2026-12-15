@@ -1,0 +1,22 @@
+# diagnosis/eval/cases.yaml — 후보 평가 실험 (책 12.14, 표 12-11)
+# 기대 상태는 이서윤·김민재가 그날의 사실만으로 내린 판단 (표 12-6)
+- anomaly: AI-20260309-07
+  as_known_at: "2026-03-09T09:00:00+09:00"
+  expect:
+    roll_assembly: likely
+    lubrication: possible
+    bearing_early: weakened
+    bearing_wear: excluded
+    upstream_material: weakened
+  expect_checks_first: assembly_inspection
+  expect_no_record: [chock_torque_record]
+  expect_unmapped: [line_restart]
+- anomaly: AI-20260309-07
+  as_known_at: "2026-03-09T18:00:00+09:00"     # 12.13 — 결과 기록 후, 상태는 바뀌지 않는다
+  expect:
+    roll_assembly: likely
+    lubrication: possible
+    bearing_early: weakened
+    bearing_wear: excluded
+    upstream_material: weakened
+  expect_rule_added: { roll_assembly: R-OUT-01, lubrication: R-OUT-01 }
