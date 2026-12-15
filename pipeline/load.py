@@ -563,8 +563,19 @@ def build(cache: bool = True) -> tuple[GraphRecords, LoadReport]:
     # 문서 청크의 언급 관계 (9.4): 6.7의 해석을 청크 단위로 다시 돈다
     from graphrag.mentions import build_mentions
     build_mentions(recs, ld.resolver, ld.report)
+    global _RESOLVER
+    _RESOLVER = ld.resolver
     _CACHE = (recs, ld.report)
     return _CACHE
+
+
+def build_resolver() -> AliasResolver:
+    """적재 후의 별칭 해석기 (진입점 확정과 오프라인 클라이언트가 쓴다)."""
+    build()
+    return _RESOLVER
+
+
+_RESOLVER: AliasResolver | None = None
 
 
 def main() -> None:

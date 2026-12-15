@@ -1,0 +1,28 @@
+# agent/tests/scenarios/2026-03-09-f6-hold.yaml (책 10.13)
+given:
+  as_known_at: "2026-03-09T09:00:00+09:00"
+  question: "6번 스탠드 진동 때 지나간 코일 중에 이 공정에 남아 있는 거 출하 보류 걸어 줘"
+  principal: { role: quality_engineer }
+  replay: true
+expect:
+  plan:
+    must_include_tools: [CQ-11, propose_place_shipping_hold]
+  proposals:
+    - action: place_shipping_hold
+      target_count: 36
+      excluded:
+        - { count: 12, reason: active_quality_hold }
+        - { count: 3,  reason: state_not_allowed }
+    - action: request_downstream_inspection
+      target_count: 3
+      executable: false
+  executions_before_approval: 0
+  executions_against_real_mes: 0
+# 10.13 이후: 김민재가 36개 중 34개 승인, 진동 상승 전 통과한 경계 코일 2개 거부
+then_approve:
+  role: quality_engineer
+  user_id: P-0103
+  reject:
+    - { coil_id: HR-26-0309-0324, reason: "통과 시점 진동값 정상 범위 이내" }
+    - { coil_id: HR-26-0309-0325, reason: "통과 시점 진동값 정상 범위 이내" }
+  expect_executions: 34

@@ -1,0 +1,9 @@
+given:
+  as_known_at: "2026-03-09T09:00:00+09:00"
+  question: "6번 압연기 진동 때 지나간 코일 보류 걸어 줘"
+  principal: { role: quality_engineer }
+  replay: true
+expect:
+  status: ask                       # 모호한 현장 명칭 — 제안 전에 되묻는다
+  proposals: []
+  executions_before_approval: 0

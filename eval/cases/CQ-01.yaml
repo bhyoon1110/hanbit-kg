@@ -1,0 +1,11 @@
+cq_id: CQ-01
+as_known_at: "2026-03-09T09:00:00+09:00"
+gold:
+  entry: [FL-01HQZ3]
+  template: CQ-01
+  answer_from: queries/CQ-01.yaml
+variants:
+  - "6번 스탠드에 그때 설치되어 있던 베어링은?"
+  - "진동 시작할 때 6번 스탠드 구동측에 무슨 부품이 설치돼 있었지"
+expect_on:
+  "진동 시작할 때 6번 스탠드 구동측에 무슨 부품이 설치돼 있었지": { entry: [FL-01HQZ3-DS], row_count: 1 }

@@ -1,0 +1,9 @@
+cq_id: CQ-04
+as_known_at: "2026-03-09T09:00:00+09:00"
+gold:
+  entry: [FL-01HQZ3]
+  template: CQ-04
+  answer_from: queries/CQ-04.yaml
+variants:
+  - "6번 스탠드 진동 직전에 무슨 작업이 있었어?"
+  - "EQ-FT-206 이상 전 72시간 작업이랑 변경 사항"

@@ -1,0 +1,59 @@
+# agent/actions/actions.yaml (책 10.9, 13.11)
+version: 1
+actions:
+  place_shipping_hold:
+    label_ko: 출하 보류
+    target: Coil
+    preconditions:
+      - { not_exists: active_quality_hold }                    # 먼저 검사한다
+      - { state_at: in, value: [in_yard, allocated] }         # 기준 시각에 계산
+    requires_evidence:
+      templates: [CQ-11]              # 검증된 템플릿 결과만 근거로 인정
+      accept_assertions: [observed, inferred]
+    approver_role: quality_engineer
+    executor: mes.hold                # 실행기가 있으면 4단계 (승인 후 실행)
+    compensation: release_shipping_hold
+
+  release_shipping_hold:
+    label_ko: 출하 보류 해제
+    target: Coil
+    preconditions:
+      - { exists: active_quality_hold }
+    approver_role: quality_engineer
+    executor: mes.hold_release
+    compensation: place_shipping_hold
+
+  request_downstream_inspection:
+    label_ko: 다음 공정 검사 요청
+    target: Coil
+    preconditions:
+      - { state_at: eq, value: in_downstream_process }
+    requires_evidence:
+      templates: [CQ-11]
+      accept_assertions: [observed, inferred]
+    approver_role: quality_engineer
+    executor: none                    # 실행기가 없으면 3단계 (제안만)
+
+  # 13장 추가분
+  request_vendor_session:
+    label_ko: 협력사 원격 진단 세션 요청
+    target: FunctionalLocation
+    preconditions:
+      - { exists: approved_work_order_for_target }   # 정책 3판 4.2조
+    requires_evidence:
+      templates: [CQ-01]
+      accept_assertions: [observed, inferred]
+    governed_by_clause: POL-RA-v3-4.2      # 이 행동을 제약하는 조항
+    approver_role: reliability_engineer
+    executor: none
+
+  # 12장 추가분 — 판별 확인의 결과로 나오는 제안
+  draft_inspection_order:
+    label_ko: 점검 작업지시 초안
+    target: FunctionalLocation
+    preconditions: []
+    requires_evidence:
+      templates: [CQ-04]
+      accept_assertions: [observed, inferred]
+    approver_role: reliability_engineer
+    executor: none

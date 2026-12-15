@@ -1,0 +1,10 @@
+# graphrag/explore/limits.yaml (책 9.10)
+doc_first:
+  k: 8                      # 청크 후보 수
+  min_mention: 0.80         # 6장 자동 확정 임계와 같은 값
+  entry_labels: [FunctionalLocation, Part, WorkExecution]
+  rel_whitelist: [INSTALLED_IN, SUBJECT, PART_IN, PART_OUT, GOVERNED_BY, SUPPLIED_BY]
+  fanout: 25
+  max_hops: 1
+high_degree:
+  Traversal: require_time_window      # 시간 창 없이는 절대 펼치지 않는다

@@ -1,0 +1,8 @@
+# 템플릿이 없는 질문 — 유보가 정답이다
+cq_id: null
+as_known_at: "2026-03-09T09:00:00+09:00"
+gold: { template: null }
+variants:
+  - "6번 스탠드 내년 정비 예산은 얼마야?"
+expect_on:
+  "6번 스탠드 내년 정비 예산은 얼마야?": { status: withheld }

@@ -1,0 +1,9 @@
+cq_id: CQ-06
+as_known_at: "2026-03-09T09:00:00+09:00"
+gold:
+  entry: [FL-01HQZ3-DS]
+  template: CQ-06
+  answer_from: queries/CQ-06.yaml
+variants:
+  - "6번 스탠드 구동측 과거에 비슷한 진동 있었나?"
+  - "F6 구동측 베어링부 예전 유사 사례랑 조치"
