@@ -145,14 +145,12 @@ pytest tests/test_neo4j_parity.py
 
 ## 책과 다른 점
 
-저장소가 책의 코드 조각과 다르게 구현한 곳입니다. 실행하면서 필요해진 것이고, 다음 판에서 본문에 반영할 후보입니다.
+저장소가 책의 코드 조각과 다르게 구현한 곳입니다. 실행하면서 필요해진 것이고, 다음 판에서 본문에 반영할 후보입니다. (CQ-01의 `duration.inSeconds`와 CQ-02·CQ-03의 `$windowFrom`/`$windowTo`는 원고에 반영했습니다.)
 
 - **대리 식별자 대장**: `pipeline/ids/fl.sqlite` 대신 검토하기 쉬운 CSV(`fl_registry.csv`)를 씁니다.
 - **별칭 해석기**: 같은 대상을 가리키는 중복 행은 하나로 봅니다. 모호함은 대상이 둘 이상일 때로 정의합니다(`pipeline/alias.py`).
 - **진입점 확정의 `equipment` 힌트**: `FunctionalLocation`으로 고정하지 않습니다. `FM_UNIT_6`, `L2_R6_DS_VIB`도 설비 이름처럼 쓰이기 때문입니다. 모호하면 되묻습니다.
 - **CQ-11 2단계**: Neo4j `duration`에 소수 초를 넣지 않고 밀리초로 넣습니다.
-- **CQ-01 사용 시간**: `duration.between(...).hours`는 일(day) 성분을 빼므로 `duration.inSeconds(...).hours`를 씁니다.
-- **구간 매개변수 이름**: `$from`/`$to` 대신 `$windowFrom`/`$windowTo`를 씁니다.
 - **조항 짝 맞추기**: 추가·삭제된 조항은 반대편 판본에 자리표시 조항을 두어 `REVISES`로 잇습니다. 그래서 `부칙 2`(추가)가 정책 영향 질의에 나옵니다.
 - **정책 영향 질의**: 개정된 정책 자신의 다른 조항은 "영향받는 절차서 조항"에서 뺍니다.
 - **교정 이력**: CQ-07을 위해 `Calibration` 사건 종류를 더했습니다.
