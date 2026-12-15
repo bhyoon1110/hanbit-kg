@@ -1,0 +1,9 @@
+# S-08 사실의 출처와 기록 시각 — CQ-10
+PREFIX hb: <https://ontology.hanbit-metal.example/schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?part ?source ?recorded ?assertion WHERE {
+  ?loc hb:id "FL-01HQZ3-DS" .
+  ?r a hb:InstalledIn ; hb:installedInSource ?p ; hb:installedInTarget ?loc ;
+     hb:source ?source ; hb:recordedAt ?recorded ; hb:assertion ?assertion .
+  ?p hb:id ?part .
+}

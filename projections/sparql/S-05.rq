@@ -1,0 +1,9 @@
+# S-05 그 시점에 적용되던 절차서 조항 — CQ-05
+PREFIX hb: <https://ontology.hanbit-metal.example/schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?clause WHERE {
+  ?fl hb:id "FL-01HQZ3" . ?anc hb:contains* ?fl .
+  ?c hb:appliesTo ?anc ; hb:id ?clause . ?v hb:hasClause ?c ; hb:effectiveFrom ?f .
+  OPTIONAL { ?v hb:effectiveTo ?t }
+  FILTER(?f <= "2026-03-09T09:00:00+09:00"^^xsd:dateTime && (!BOUND(?t) || ?t > "2026-03-09T09:00:00+09:00"^^xsd:dateTime))
+}

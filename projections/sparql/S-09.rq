@@ -1,0 +1,10 @@
+# S-09 이상 구간 영향 코일 (1단계 창, 불확실성 반영) — CQ-11
+PREFIX hb: <https://ontology.hanbit-metal.example/schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT ?coil WHERE {
+  ?an hb:id "AI-20260309-07" ; hb:onsetEstimated ?on ; hb:endedAt ?end .
+  ?pu hb:id "PU-FM-06" .
+  ?t a hb:Traversal ; hb:occurredAt ?pu ; hb:subject ?c ; hb:startedAt ?s ; hb:endedAt ?e ; hb:timeUncertaintySec ?u .
+  ?c hb:id ?coil .
+  FILTER(?s < ?end + xsd:dayTimeDuration(CONCAT("PT", STR(?u), "S")) && ?e > ?on - xsd:dayTimeDuration(CONCAT("PT", STR(?u), "S")))
+}

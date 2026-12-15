@@ -1,0 +1,13 @@
+# queries/candidates/schema.yaml — 원인 후보 목록 (12장의 입력, 책 7.6)
+candidate:
+  id: CAND-{hash(path, subject)}
+  path: structure | time | history | document
+  subject: { type: Part | WorkExecution | ConfigChange | AnomalyInterval, id: string }
+  summary: string                      # "04:55 작업롤 교체"
+  evidence:
+    - cq: CQ-04                        # 어느 템플릿의 결과인가
+      row_key: string
+      assertion: observed | asserted | inferred | estimated
+      recorded_at: datetime
+  as_known_at: datetime
+  # 점수 필드는 두지 않는다. 무게는 12장이 붙인다 (diagnosis/candidates.py가 이 형식을 만든다)

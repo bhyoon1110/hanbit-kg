@@ -1,0 +1,6 @@
+{
+  "name": "hanbit-kg-cypher-lint",
+  "private": true,
+  "description": "queries/*.cypher의 구문·의미 검사 (Neo4j 없이)",
+  "dependencies": { "@neo4j-cypher/language-support": "2.0.0-next.6" }
+}

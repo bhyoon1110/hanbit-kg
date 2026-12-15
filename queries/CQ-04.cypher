@@ -16,6 +16,6 @@ WITH DISTINCT e
 WHERE e.started_at >= datetime($before) - duration({hours: $windowHours})
   AND e.started_at <  datetime($before)
   AND e.recorded_at <= datetime($asKnownAt)
-RETURN labels(e)[0] AS kind, e.id AS id, e.work_type AS work_type, e.started_at AS started_at,
+RETURN [l IN labels(e) WHERE l IN ['WorkExecution', 'ConfigChange']][0] AS kind, e.id AS id, e.work_type AS work_type, e.started_at AS started_at,
        e.chock_torque AS chock_torque
 ORDER BY started_at DESC

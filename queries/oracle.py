@@ -54,7 +54,7 @@ def _traversals(g, unitId, ak):
 
 
 def cq02(g, unitId, **p) -> list[dict]:
-    frm, to, ak = _t(p["from"]), _t(p["to"]), _t(p["asKnownAt"])
+    frm, to, ak = _t(p["windowFrom"]), _t(p["windowTo"]), _t(p["asKnownAt"])
     rows = []
     for t, c in _traversals(g, unitId, ak):
         if t.get("started_at") < to and (t.get("ended_at") or ak) > frm:
@@ -331,7 +331,7 @@ def policy_impact(g, docId, newVersion, at) -> list[dict]:
 
 
 def work_with_ancestors(g, locationId, ancestorHops, asKnownAt, **p) -> list[dict]:
-    ak, frm, to = _t(asKnownAt), _t(p["from"]), _t(p["to"])
+    ak, frm, to = _t(asKnownAt), _t(p["windowFrom"]), _t(p["windowTo"])
     rows = []
     for anc, hops in g.ancestors(locationId, "CONTAINS", 2):
         if hops > ancestorHops:
@@ -340,7 +340,7 @@ def work_with_ancestors(g, locationId, ancestorHops, asKnownAt, **p) -> list[dic
             w = g.node(e.src)
             if w.label == "WorkExecution" and _known(w, ak) and frm <= w.get("started_at") < to:
                 rows.append({"work_id": w.id, "work_type": w.get("work_type"), "started_at": w.get("started_at"),
-                             "registered_at": anc, "registered_at_ancestor": hops > 0})
+                             "registered_at": anc, "via_ancestor": hops > 0})
     return sorted(rows, key=lambda r: r["started_at"], reverse=True)
 
 

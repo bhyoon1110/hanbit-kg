@@ -1,0 +1,10 @@
+# S-10 겹치는 설치 구간 탐지 (SHACL C-01 대응)
+PREFIX hb: <https://ontology.hanbit-metal.example/schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?loc ?p1 ?p2 WHERE {
+  ?r1 a hb:InstalledIn ; hb:installedInSource ?p1 ; hb:installedInTarget ?l ; hb:validFrom ?a1 .
+  ?r2 a hb:InstalledIn ; hb:installedInSource ?p2 ; hb:installedInTarget ?l ; hb:validFrom ?b1 .
+  OPTIONAL { ?r1 hb:validTo ?a2 } OPTIONAL { ?r2 hb:validTo ?b2 }
+  ?l hb:id ?loc .
+  FILTER(STR(?r1) < STR(?r2) && (!BOUND(?b2) || ?a1 < ?b2) && (!BOUND(?a2) || ?b1 < ?a2))
+}

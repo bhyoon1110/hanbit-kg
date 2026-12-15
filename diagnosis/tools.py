@@ -58,8 +58,8 @@ def upstream_mix(g, ctx) -> dict:
     """diag.upstream_mix: 이상 구간 통과 코일의 강종·두께 구간 분포 vs 90일 기준 (카이제곱)."""
     pu = ctx.unit_id
     an = ctx.anomaly
-    rows = oracle.cq02(g, pu, **{"from": an.get("onset_estimated").isoformat(),
-                                 "to": (an.get("ended_at") or ctx.as_known_at).isoformat(),
+    rows = oracle.cq02(g, pu, **{"windowFrom": an.get("onset_estimated").isoformat(),
+                                 "windowTo": (an.get("ended_at") or ctx.as_known_at).isoformat(),
                                  "asKnownAt": ctx.as_known_at.isoformat()})
     coils = [g.node(r["coil_id"]) for r in rows]
     band = lambda t: "2.0-3.0" if t < 3.0 else "3.0-4.0"

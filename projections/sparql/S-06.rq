@@ -1,0 +1,9 @@
+# S-06 같은 자리의 과거 유사 이상과 조치 — CQ-06
+PREFIX hb: <https://ontology.hanbit-metal.example/schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?past ?work ?effective WHERE {
+  ?loc hb:id "FL-01HQZ3-DS" .
+  ?a a hb:AnomalyInterval ; hb:subject ?loc ; hb:id ?past ; hb:onsetEstimated ?on .
+  OPTIONAL { ?w hb:addresses ?a ; hb:id ?work . OPTIONAL { ?w hb:resultedIn ?o . ?o hb:effective ?effective } }
+  FILTER(?past != "AI-20260309-07" && ?on >= "2021-03-09T06:41:00+09:00"^^xsd:dateTime)
+}

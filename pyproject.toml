@@ -1,0 +1,19 @@
+[project]
+name = "hanbit-kg"
+version = "1.0.0"
+description = "『지식 기반 AI 시스템 설계』 예제 저장소 — 가상의 금속 제조기업 한빛메탈의 지식그래프"
+requires-python = ">=3.11"
+dependencies = ["pyyaml>=6", "pydantic>=2.5"]
+
+[project.optional-dependencies]
+neo4j = ["neo4j>=5.20,<7"]
+rdf = ["rdflib>=7"]
+anthropic = ["anthropic>=0.40"]
+dev = ["pytest>=8", "neo4j>=5.20,<7", "rdflib>=7"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.setuptools]
+packages = []

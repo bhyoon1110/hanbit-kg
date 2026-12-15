@@ -1,0 +1,9 @@
+# S-03 그중 두께 편차 판정 개수 — CQ-03
+PREFIX hb: <https://ontology.hanbit-metal.example/schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT (COUNT(DISTINCT ?c) AS ?n) WHERE {
+  ?pu hb:id "PU-FM-06" .
+  ?t a hb:Traversal ; hb:occurredAt ?pu ; hb:subject ?c ; hb:startedAt ?s ; hb:endedAt ?e .
+  ?v a hb:QualityVerdict ; hb:subject ?c ; hb:defect "thickness_deviation" .
+  FILTER(?s < "2026-03-09T08:10:00+09:00"^^xsd:dateTime && ?e > "2026-03-09T06:41:00+09:00"^^xsd:dateTime)
+}

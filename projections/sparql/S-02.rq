@@ -1,0 +1,10 @@
+# S-02 구간에 공정 단위를 통과한 소재 — CQ-02
+PREFIX hb: <https://ontology.hanbit-metal.example/schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT ?coil WHERE {
+  ?pu hb:id "PU-FM-06" .
+  ?t a hb:Traversal ; hb:occurredAt ?pu ; hb:subject ?c ; hb:startedAt ?s ; hb:endedAt ?e ; hb:recordedAt ?rec .
+  ?c hb:id ?coil .
+  FILTER(?s < "2026-03-09T08:10:00+09:00"^^xsd:dateTime && ?e > "2026-03-09T06:41:00+09:00"^^xsd:dateTime
+         && ?rec <= "2026-03-09T09:00:00+09:00"^^xsd:dateTime)
+}

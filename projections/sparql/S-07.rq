@@ -1,0 +1,9 @@
+# S-07 채널이 관측하는 대상 — CQ-07
+PREFIX hb: <https://ontology.hanbit-metal.example/schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?sensor ?target WHERE {
+  ?ch hb:id "CH-HIST-L2_R6_DS_VIB" .
+  ?w a hb:WritesTo ; hb:writesToSource ?s ; hb:writesToTarget ?ch .
+  ?o a hb:Observes ; hb:observesSource ?s ; hb:observesTarget ?t .
+  ?s hb:id ?sensor . ?t hb:id ?target .
+}

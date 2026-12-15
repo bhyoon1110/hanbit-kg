@@ -1,0 +1,10 @@
+# S-04 이상 직전 72시간의 작업·변경 사건 (공급 계통 포함) — CQ-04
+PREFIX hb: <https://ontology.hanbit-metal.example/schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT ?ev ?type ?at WHERE {
+  ?root hb:id "FL-01HQZ3" .
+  ?root hb:contains* ?loc .
+  { ?e hb:subject ?loc } UNION { ?sup a hb:SuppliedBy ; hb:suppliedBySource ?loc ; hb:suppliedByTarget ?us . ?e hb:subject ?us }
+  ?e hb:workType ?type ; hb:startedAt ?at ; hb:id ?ev .
+  FILTER(?at >= "2026-03-06T06:41:00+09:00"^^xsd:dateTime && ?at < "2026-03-09T06:41:00+09:00"^^xsd:dateTime)
+}

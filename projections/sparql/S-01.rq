@@ -1,0 +1,11 @@
+# S-01 그 시각 그 자리에 설치되어 있던 부품 — CQ-01
+PREFIX hb: <https://ontology.hanbit-metal.example/schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?loc ?part WHERE {
+  ?stand hb:id "FL-01HQZ3" .
+  ?stand hb:contains? ?locN . ?locN hb:contains? ?loc0 .
+  ?r a hb:InstalledIn ; hb:installedInSource ?p ; hb:installedInTarget ?loc0 ; hb:validFrom ?vf .
+  OPTIONAL { ?r hb:validTo ?vt }
+  ?p hb:id ?part . ?loc0 hb:id ?loc .
+  FILTER(?vf <= "2026-03-09T06:41:00+09:00"^^xsd:dateTime && (!BOUND(?vt) || ?vt > "2026-03-09T06:41:00+09:00"^^xsd:dateTime))
+}

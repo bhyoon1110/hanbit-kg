@@ -99,8 +99,8 @@ def fill_params(g: InMemoryGraph, cq_id: str, defaults: dict, entries: list[Entr
         for k in ("at", "before"):
             if k in p:
                 p[k] = onset.isoformat()
-        if "from" in p:
-            p["from"], p["to"] = onset.isoformat(), end.isoformat()
+        if "windowFrom" in p:
+            p["windowFrom"], p["windowTo"] = onset.isoformat(), end.isoformat()
     if cq_id == "CQ-11" and an_id:
         p["anomalyId"] = an_id
     if cq_id in ("CQ-02", "CQ-03"):

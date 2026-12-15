@@ -6,6 +6,6 @@ WHERE r.valid_from <= datetime($at)
   AND r.recorded_at <= datetime($asKnownAt)
 OPTIONAL MATCH (w:WorkExecution {id: r.created_by})
 RETURN loc.id AS location_id, p.id AS part_id, p.part_class AS part_class, r.valid_from AS valid_from,
-       duration.between(r.valid_from, datetime($at)).hours AS hours_in_service,
+       duration.inSeconds(r.valid_from, datetime($at)).hours AS hours_in_service,
        w.id AS installed_by, r.assertion AS assertion
 ORDER BY location_id, part_id

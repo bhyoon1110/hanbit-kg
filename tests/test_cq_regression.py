@@ -17,7 +17,7 @@ def test_twelve_is_the_answer_to_a_different_question(graph):
     held = {r["coil_id"] for r in oracle.cq11(graph, "AI-20260309-07", "2026-03-09T09:00:00+09:00")
             if r["state_at"] == "held"}
     cq03 = {r["coil_id"] for r in oracle.cq03(graph, "PU-FM-06", **{
-        "from": "2026-03-09T06:41:00+09:00", "to": "2026-03-09T08:10:00+09:00",
+        "windowFrom": "2026-03-09T06:41:00+09:00", "windowTo": "2026-03-09T08:10:00+09:00",
         "asKnownAt": "2026-03-09T09:00:00+09:00"})}
     assert held == cq03 and len(held) == 12
 

@@ -45,7 +45,7 @@ def build_mentions(records: GraphRecords, resolver: AliasResolver, report=None) 
                 taken.append((s, e))
                 if a.target_id in records.nodes:
                     records.merge_edge("MENTIONS", ch.id, a.target_id, method="alias", rule_id=RULE_ID,
-                                       confidence=1.0, parts={"notation": nota}, assertion=a.assertion,
+                                       confidence=1.0, parts=f"notation={nota}", assertion=a.assertion,
                                        alias_evidence=a.evidence, recorded_at=ch.get("recorded_at"))
                     made += 1
         for m in ID_RE.finditer(text):

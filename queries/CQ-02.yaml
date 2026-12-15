@@ -1,6 +1,6 @@
 cq_id: CQ-02
 query: CQ-02.cypher
-params: { unitId: PU-FM-06, from: "2026-03-09T06:41:00+09:00", to: "2026-03-09T08:10:00+09:00",
+params: { unitId: PU-FM-06, windowFrom: "2026-03-09T06:41:00+09:00", windowTo: "2026-03-09T08:10:00+09:00",
           asKnownAt: "2026-03-09T09:00:00+09:00" }
 expect:
   row_count: 47                     # 6장 끝에서 정하린이 회의에 들고 간 숫자
