@@ -1,0 +1,9 @@
+# 주 단위 교대 배정 실험 (책 15.3) — 처치: 장시간 정지 후 첫 교체 뒤 3코일 속도 5% 감속
+id: EXP-2026-07
+tests: H-THERMAL-RESTART
+treatment: 장시간 정지 후 첫 교체 뒤 3코일 압연 속도 5% 감속
+control: 평소대로
+assignment: weekly_alternation
+start: "2026-07-06T00:00:00+09:00"
+planned_cases_per_arm: 40
+intervenes_on: FL-01HQZ3

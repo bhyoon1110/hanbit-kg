@@ -598,6 +598,16 @@ def build_mes_qms():
                          "EXIT_TS": st + timedelta(seconds=37), "TRACK_SRC": src, "UNCERT_SEC": unc, "PASSES": 1,
                          "RECORDED_AT": st + timedelta(seconds=41)})
 
+    # 11월 9일 영향 코일의 상태: 미배정 7(경계 포함) / 배정 2 / 다음 공정 1 (16.1)
+    win = [no for no, st in s2 if T("2026-11-09 06:33") <= st < T("2026-11-09 06:52:30")]
+    ds = coil_no(win[0], "1109")
+    tracking.append({"TRACK_KEY": f"HFL-{ds}", "COIL_NO": ds, "UNIT_CD": "HFL_UNIT_1",
+                     "ENTRY_TS": T("2026-11-09 06:50"), "EXIT_TS": T("2026-11-09 06:54"), "TRACK_SRC": "hfl_tracking",
+                     "UNCERT_SEC": 5.0, "PASSES": 1, "RECORDED_AT": T("2026-11-09 06:54:03")})
+    for k, no in enumerate(win[1:3]):
+        vf = T("2026-11-09 06:45") + timedelta(minutes=k)
+        assigns.append({"COIL_NO": coil_no(no, "1109"), "ORDER_NO": orders[k]["ORDER_NO"], "VALID_FROM": vf,
+                        "VALID_TO": "", "RECORDED_AT": vf + timedelta(seconds=30), "ENTERED_BY": "영업 배정 배치"})
     write_csv("mes/coils.csv", coils)
     write_csv("mes/tracking.csv", tracking)
     write_csv("mes/holds.csv", holds)

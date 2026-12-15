@@ -91,7 +91,9 @@ def _count_resolved(rows, category) -> int:
     n = 0
     for r in rows:
         acts = r.get("actions", [r])
-        n += sum(1 for a in acts if a.get("conclusion") in codes and a.get("effective"))
+        # 15.5: 공동 귀속된 결과는 개별 조치의 효과로 세지 않는다 ("다른 조치와 함께 수행되어 개별 효과 미상")
+        n += sum(1 for a in acts if a.get("conclusion") in codes and a.get("effective")
+                 and a.get("attribution") != "joint")
     return n
 
 

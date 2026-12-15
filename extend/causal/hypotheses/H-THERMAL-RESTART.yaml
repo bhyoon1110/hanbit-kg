@@ -1,0 +1,17 @@
+# extend/causal/hypotheses/H-THERMAL-RESTART.yaml — 가설 명세 (책 15.3, 15.6)
+id: H-THERMAL-RESTART
+statement: 장시간 정지 후 재기동 직후의 작업롤 교체에서 롤·설비의 열적 불안정이 진동 상승을 일으킨다
+status: testing
+proposed_by_role: reliability_engineer
+cause: { event: stop_before_change, measure: stop_min, threshold: 40, of: FL-01HQZ3 }
+effect: { event: AnomalyInterval, channel: CH-HIST-L2_R6_DS_VIB, window_after_change_h: 2 }
+arrows:
+  - { from: stop_before_change, to: roll_temperature, basis: physical }
+  - { from: roll_temperature, to: vib_rise, basis: physical }
+  - { from: roll_change, to: vib_rise, basis: process_order }
+  - { from: stop_before_change, to: warmup_coils, basis: field_experience }
+  - { from: warmup_coils, to: vib_rise, basis: field_experience }
+adjust_for: [warmup_coils]
+do_not_adjust: [roll_temperature]          # 매개 변수 — 보정하면 효과를 지운다
+rationale: |
+  교체 후 진동 상승은 교체 자체보다 교체를 위한 정지 동안 설비가 식은 것과 함께 움직인다(표 15-1).

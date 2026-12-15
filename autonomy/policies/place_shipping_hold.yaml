@@ -1,0 +1,19 @@
+# autonomy/policies/place_shipping_hold.yaml — 자율성 정책의 원본 (책 16.5). 그래프의 AutonomyPolicy는 여기서 생성된다.
+action: place_shipping_hold
+reversible: true
+reversal: release_shipping_hold
+policies:
+  - id: AP-HOLD-4
+    level: 4                      # 승인 후 실행
+    scope: {}
+    approver_role: quality_engineer
+    valid_from: "2026-07-01T00:00:00+09:00"
+    decided_by: DEC-2026-06-HOLD          # 13장 결정 객체
+  - id: AP-HOLD-5-INWINDOW
+    level: 5                      # 자율 실행 — 시간 창 안쪽에 확실히 들어오는 재고 코일만 (16.3)
+    scope: { boundary: false, state_at: [in_yard] }
+    caps: { per_day: 20, per_request: 12 }
+    approver_role: quality_engineer       # 사후 검증 책임
+    valid_from: "2027-01-04T00:00:00+09:00"
+    decided_by: DEC-2026-12-HOLD5
+    demote_when: { reversals_wrong_execution_30d: 2, cap_hits_7d: 3 }

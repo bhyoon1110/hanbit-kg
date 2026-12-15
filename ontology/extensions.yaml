@@ -1,0 +1,35 @@
+# ontology/extensions.yaml — 확장 도구의 결과를 담는 객체 (책 15.5 표 15-3, 16.5 표 16-4)
+# 원칙: 확장 도구의 결과는 기존 관계를 직접 만들거나 고치지 않는다. 결과는 그 자체로 객체가 되고,
+#       무엇에 대한 결과인지를 관계로 가리킨다.
+version: 2.1.0
+object_types:
+  - { id: Prediction, label: 예측, properties: {kind: string, value: float, confidence: float, created_at: datetime, expires_at: datetime, review_state: string} }
+  - { id: ModelVersion, label: 모델 판본, properties: {name: string, version: string, train_from: datetime, train_to: datetime, trained_at: datetime, metrics: map} }
+  - { id: CausalHypothesis, label: 인과 가설, properties: {cause: string, effect: string, assumptions: list, status: string, proposed_by_role: string} }
+  - { id: Experiment, label: 실험, properties: {treatment: string, control: string, assignment: string, period: string, status: string, summary: string} }
+  - { id: Scenario, label: 시나리오, properties: {snapshot_at: datetime, changed: map, result_summary: string, model_version: string, snapshot_sha: string} }
+  - { id: ActionType, label: 행동 종류 }
+  - { id: AutonomyPolicy, label: 자율성 정책, properties: {level: int, scope: map, caps: map, approver_role: string, valid_from: datetime, valid_to: datetime} }
+  - { id: Reversal, label: 번복, properties: {reversed_at: datetime, kind: string, note: string} }
+hypothesis_states: [proposed, testing, supported, refuted, on_hold]     # '입증됨'은 두지 않는다
+outcome_attribution: [sole, joint, unknown]                              # Outcome.attribution (15.5)
+relations:
+  - { id: about, from: Prediction, to: "*" }
+  - { id: producedBy, from: Prediction, to: ModelVersion }
+  - { id: promotedFrom, from: CausalHypothesis, to: CauseCandidate }
+  - { id: supportedBy, from: CausalHypothesis, to: "*" }
+  - { id: contradictedBy, from: CausalHypothesis, to: "*" }
+  - { id: testedBy, from: CausalHypothesis, to: Experiment }
+  - { id: intervenesOn, from: Experiment, to: FunctionalLocation }
+  - { id: basedOnState, from: Scenario, to: "*" }
+  - { id: informs, from: Scenario, to: Experiment }
+  - { id: governs, from: AutonomyPolicy, to: ActionType }
+  - { id: under, from: Proposal, to: AutonomyPolicy }
+  - { id: reverses, from: Reversal, to: Execution }
+evidence_grades:   # 표 15-4 — 답변 표현 원칙
+  observed:  "사실로 서술한다"
+  inferred:  "사실로 서술하되 요청 시 도출 규칙을 보인다"
+  confirmed_prediction: "사실로 서술하되 출처에 검토자를 남긴다"
+  predicted: "'모델에 따르면'으로 시작하고 신뢰도와 모델 판본을 밝힌다"
+  simulated: "'계산상'으로 시작하고 모델의 적용 범위를 밝힌다"
+  hypothesis: "상태와 지지·반대 근거를 함께 보인다"

@@ -1,0 +1,6 @@
+# 표 16-2의 나머지 행동 — 시스템에 맡기지 않는다는 결정도 정책이다
+actions:
+  reassign_order:             { level: 3, approver_role: sales_engineer, valid_from: "2026-07-01T00:00:00+09:00" }
+  change_operating_condition: { level: 3, approver_role: null, note: "판단은 운전반장에게 — 승인 버튼 없음", valid_from: "2026-07-01T00:00:00+09:00" }
+  stop_line:                  { level: 2, max_level: 2, note: "올리지 않는다", valid_from: "2026-07-01T00:00:00+09:00" }
+  request_downstream_inspection: { level: 3, approver_role: quality_engineer, valid_from: "2026-07-01T00:00:00+09:00" }

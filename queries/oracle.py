@@ -150,7 +150,8 @@ def cq06(g, locationId, anomalyId, at, asKnownAt) -> list[dict]:
                 continue
             o = next((g.node(x.dst) for x in g.out(w.id, "RESULTED_IN") if _known(g.node(x.dst), ak)), None)
             acts.append({"work": w.id, "type": w.get("work_type"), "conclusion": w.get("conclusion_code"),
-                         "effective": o.get("effective") if o else None})
+                         "effective": o.get("effective") if o else None,
+                         "attribution": o.get("attribution") if o else None})
         rows.append({"anomaly_id": past.id, "onset": past.get("onset_estimated"),
                      "first_observed_value": past.get("first_observed_value"), "actions": acts})
     return sorted(rows, key=lambda r: r["onset"], reverse=True)[:20]

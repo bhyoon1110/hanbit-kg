@@ -90,5 +90,5 @@ def outcome_current(g, ctx) -> list[dict]:
             o = g.node(x.dst)
             if o.get("recorded_at") <= ctx.as_known_at:
                 rows.append({"work": w.id, "conclusion": w.get("conclusion_code"), "effective": o.get("effective"),
-                             "assertion": o.get("assertion")})
+                             "attribution": o.get("attribution"), "assertion": o.get("assertion")})
     return rows

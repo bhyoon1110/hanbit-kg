@@ -8,6 +8,7 @@ OPTIONAL MATCH (w:WorkExecution)-[:ADDRESSES]->(past)
 OPTIONAL MATCH (w)-[:RESULTED_IN]->(o:Outcome)
   WHERE o.recorded_at <= datetime($asKnownAt)
 RETURN past.id AS anomaly_id, past.onset_estimated AS onset, past.first_observed_value AS first_observed_value,
-       collect({work: w.id, type: w.work_type, conclusion: w.conclusion_code, effective: o.effective}) AS actions
+       collect({work: w.id, type: w.work_type, conclusion: w.conclusion_code, effective: o.effective,
+                attribution: o.attribution}) AS actions
 ORDER BY onset DESC
 LIMIT 20

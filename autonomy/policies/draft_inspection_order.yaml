@@ -1,0 +1,18 @@
+action: draft_inspection_order
+reversible: true
+reversal: cancel_in_planning
+policies:
+  - id: AP-INSP-3
+    level: 3
+    scope: {}
+    approver_role: reliability_engineer
+    valid_from: "2026-06-15T00:00:00+09:00"
+    valid_to: "2026-10-01T00:00:00+09:00"
+  - id: AP-INSP-5
+    level: 5                      # 16.1 "자동 생성됨, 사후 보고"
+    scope: {}
+    caps: { per_day: 3 }
+    approver_role: reliability_engineer
+    valid_from: "2026-10-01T00:00:00+09:00"
+    decided_by: DEC-2026-09-INSP5
+    demote_when: { reversals_wrong_execution_30d: 2 }
