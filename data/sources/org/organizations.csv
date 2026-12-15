@@ -1,0 +1,6 @@
+ORG_ID,NAME,KIND
+CUST-A,A사,customer
+CUST-B,B사,customer
+CUST-C,C사,customer
+VND-BRG,베어링 제조사,vendor
+VND-ROLL,롤 연마 협력사,vendor

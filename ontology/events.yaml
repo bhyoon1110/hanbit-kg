@@ -85,6 +85,17 @@ events:
       - {name: observed_at, required: true}
       - {name: recorded_at, required: true}
 
+  - id: Calibration
+    label: 교정
+    kind: point
+    participants:
+      - {role: subject, types: [Sensor], required: true}
+    times:
+      - {name: started_at, required: true}
+      - {name: recorded_at, required: true}
+    properties: {result: string, next_due: date}
+    note: CQ-07의 교정 이력. 저장소에서 추가한 사건 종류.
+
   - id: PartReplacement
     label: 부품 교체
     kind: point

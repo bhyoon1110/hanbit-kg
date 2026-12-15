@@ -1,0 +1,64 @@
+# 생성기가 만든 원천의 정답 — 회귀 테스트의 기대값과 같아야 한다
+event:
+  anomaly_id: AI-20260309-07
+  onset: '2026-03-09T06:41:00+09:00'
+  first_observed: '2026-03-09T06:48:00+09:00'
+  first_observed_value: 6.2
+  ended_at: '2026-03-09T08:10:00+09:00'
+  recorded_at: '2026-03-09T08:11:40+09:00'
+cq11_at_0900:
+  rows: 51
+  in_window: 47
+  boundary: 4
+  held: 12
+  allocated: 9
+  in_yard: 27
+  in_downstream_process: 3
+  boundary_coils:
+  - HR-26-0309-0324
+  - HR-26-0309-0325
+  - HR-26-0309-0373
+  - HR-26-0309-0374
+  boundary_before_rise:
+  - HR-26-0309-0324
+  - HR-26-0309-0325
+cq03:
+  count: 12
+  coils:
+  - HR-26-0309-0333
+  - HR-26-0309-0336
+  - HR-26-0309-0338
+  - HR-26-0309-0341
+  - HR-26-0309-0344
+  - HR-26-0309-0347
+  - HR-26-0309-0350
+  - HR-26-0309-0353
+  - HR-26-0309-0356
+  - HR-26-0309-0359
+  - HR-26-0309-0362
+  - HR-26-0309-0365
+  assigned:
+  - HR-26-0309-0333
+  - HR-26-0309-0344
+hold_proposal:
+  candidates: 36
+  approved: 34
+  rejected:
+  - HR-26-0309-0324
+  - HR-26-0309-0325
+wrong_conclusion_codes:
+- anomaly: AI-20250412-02
+  recorded: assembly_adjusted
+  'true': bearing_replaced
+- anomaly: AI-20260115-03
+  recorded: lube_adjusted
+  'true': assembly_adjusted
+roll_change_stats:
+  total: 4210
+  rises: 118
+  short_stop:
+  - 2364
+  - 33
+  long_stop:
+  - 1846
+  - 85

@@ -1,0 +1,14 @@
+PERSON_ID,NAME,KIND,ROLE,ORG_UNIT,UNIT_SCOPE,VALID_FROM,VALID_TO,RECORDED_AT,ASSIGNED_CUSTOMER,CONTRACT
+P-0101,박준호,employee,shift_supervisor,열연공장 운전반,hot_strip_mill,2024-01-01T00:00:00+09:00,,2024-01-01T00:00:00+09:00,,
+P-0102,이서윤,employee,reliability_engineer,설비기술팀,hot_strip_mill,2024-01-01T00:00:00+09:00,,2024-01-01T00:00:00+09:00,,
+P-0103,김민재,employee,quality_engineer,품질기술팀,hot_strip_mill,2024-01-01T00:00:00+09:00,,2024-01-01T00:00:00+09:00,,
+P-0104,정하린,employee,data_ai_architect,데이터·AI팀,hot_strip_mill,2024-01-01T00:00:00+09:00,,2024-01-01T00:00:00+09:00,,
+P-0105,보안담당 A,employee,information_security,정보보안팀,corporate,2024-01-01T00:00:00+09:00,,2024-01-01T00:00:00+09:00,,
+P-0106,제어담당 A,employee,control_engineer,제어기술팀,hot_strip_mill,2024-01-01T00:00:00+09:00,,2024-01-01T00:00:00+09:00,,
+P-0107,데이터 스튜어드 A,employee,data_steward,데이터·AI팀,hot_strip_mill,2024-01-01T00:00:00+09:00,,2024-01-01T00:00:00+09:00,,
+P-0108,공장장,employee,plant_manager,열연공장,hot_strip_mill,2024-01-01T00:00:00+09:00,,2024-01-01T00:00:00+09:00,,
+P-0109,영업 엔지니어 B,employee,sales_engineer,영업팀,corporate,2024-01-01T00:00:00+09:00,,2024-01-01T00:00:00+09:00,CUST-A,
+P-0110,문서관리 담당 A,employee,document_manager,기술문서팀,corporate,2024-01-01T00:00:00+09:00,,2024-01-01T00:00:00+09:00,,
+P-0111,품질기술 엔지니어 B,employee,quality_engineer,품질기술팀,hot_strip_mill,2024-01-01T00:00:00+09:00,,2024-01-01T00:00:00+09:00,CUST-B,
+V-0201,제조사 엔지니어,vendor,vendor_engineer,베어링 제조사,vendor,2024-01-01T00:00:00+09:00,,2024-01-01T00:00:00+09:00,,CT-VND-SKF
+P-0112,야간 운전반장,employee,shift_supervisor,열연공장 운전반,hot_strip_mill,2024-01-01T00:00:00+09:00,2025-12-31T00:00:00+09:00,2024-01-01T00:00:00+09:00,,

@@ -1,0 +1,31 @@
+# pipeline/mapping/cmms_functional_location.yaml (책 6.5)
+source:
+  system: CMMS
+  table: FLOC_MASTER
+  file: data/sources/cmms/floc_master.csv
+  updated_at: LAST_CHG_DT
+target:
+  type: FunctionalLocation             # core.yaml의 객체 종류
+  identity:
+    strategy: surrogate                 # id_pattern: FL-{ulid}
+    registry: pipeline/ids/fl_registry.csv   # 원천 키 → 대리 식별자 (한 번 부여하면 바뀌지 않는다)
+    natural_key: [FLOC_ID, VALID_FROM]  # 재사용된 코드를 구분한다
+  properties:
+    label:   { from: FLOC_DESC_KO }
+    states:  { from: FLOC_STATUS, map: { A: in_service, I: out_of_service, D: decommissioned } }
+    profile: { from: PROFILE }
+  aliases:
+    - alias_type: SystemCode
+      notation:   { from: FLOC_ID }
+      source_system: CMMS
+      valid_from: { from: VALID_FROM }
+      valid_to:   { from: VALID_TO }
+      assertion:  observed
+  relationships:
+    - type: CONTAINS
+      direction: in                     # 부모가 자식을 포함한다
+      target_type: FunctionalLocation
+      target_key: { from: PARENT_FLOC_ID, via: alias_lookup(CMMS) }
+provenance:
+  method: direct_load
+  record_id: FLOC_ID

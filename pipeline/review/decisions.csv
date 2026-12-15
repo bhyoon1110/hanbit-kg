@@ -1,0 +1,5 @@
+item_kind,item_key,decision,target_id,target_type,decided_by,decided_at,note
+observes,L2RM_R1_DS_VIB,accept,FL-02RM01-DS,FunctionalLocation,이서윤,2026-05-20,조압연 태그 형식은 규칙 밖 — 사람 판정
+observes,L2RM_R1_OS_VIB,accept,FL-02RM01-OS,FunctionalLocation,이서윤,2026-05-20,
+observes,L2RM_R2_DS_VIB,accept,FL-02RM02-DS,FunctionalLocation,이서윤,2026-05-20,
+observes,L2RM_R2_OS_VIB,accept,FL-02RM02-OS,FunctionalLocation,이서윤,2026-05-20,

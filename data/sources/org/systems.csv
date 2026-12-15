@@ -1,0 +1,7 @@
+SYSTEM_ID,NAME
+SYS-MES,생산관리시스템
+SYS-CMMS,설비관리시스템
+SYS-DMS,문서관리시스템
+SYS-RMS,원격정비시스템
+SYS-HIST,시계열 시스템
+SYS-PLC,제어시스템

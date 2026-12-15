@@ -24,6 +24,9 @@ def render(spec: OntologySpec) -> str:
         "// 재생성: python -m projections.to_neo4j",
         "",
         "// 식별자 유일 (표 5-5 첫 줄)",
+        "// :Entity는 적재기가 모든 노드에 붙이는 보조 레이블이다. 레이블을 가로질러 id가 유일하다.",
+        "CREATE CONSTRAINT entity_id IF NOT EXISTS",
+        "  FOR (n:Entity) REQUIRE n.id IS UNIQUE;",
     ]
     labels = [c.id for c in spec.classes.values() if not c.abstract] + list(spec.events)
     labels.append("Alias")
@@ -33,9 +36,9 @@ def render(spec: OntologySpec) -> str:
             continue
         seen.add(label)
         if label == "Alias":
-            # 별칭은 (표기, 출처 시스템, 유효 시작)으로 식별한다 — 같은 표기가 여러 번 나온다(6.8)
-            lines += ["CREATE CONSTRAINT alias_key IF NOT EXISTS",
-                      "  FOR (n:Alias) REQUIRE (n.notation, n.source_system, n.valid_from, n.target_id) IS UNIQUE;"]
+            # 별칭 노드의 id는 (표기, 출처 시스템, 유효 시작, 대상)에서 유도한다 — 같은 표기가 여러 번 나온다(6.8)
+            lines += ["CREATE INDEX alias_key IF NOT EXISTS",
+                      "  FOR (n:Alias) ON (n.notation, n.source_system);"]
             continue
         lines += [f"CREATE CONSTRAINT {_short(label)}_id IF NOT EXISTS",
                   f"  FOR (n:{label}) REQUIRE n.id IS UNIQUE;"]
